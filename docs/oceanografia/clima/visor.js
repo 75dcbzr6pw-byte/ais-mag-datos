@@ -62,6 +62,25 @@ THE SOFTWARE.
  let imageMode=false,mosaic=false;
  let bioOpen=false,argoOn=false;
  const stationPane=map.createPane('climaEstaciones');stationPane.style.cssText='pointer-events:none';stationPane.style.zIndex=String(Math.max(649,Number(map.getPane('rnaPointHitV52')&&getComputedStyle(map.getPane('rnaPointHitV52')).zIndex)||0)+1);
+ const stationLabels=new Set();
+ function tagIcon(icon,text,angle,tint,standalone=false){
+  const tag=document.createElement('span');
+  tag.style.cssText='position:absolute;left:36px;top:-12px;display:flex;gap:5px;align-items:center;white-space:nowrap;background:#d6ae9e;color:#211d1b;border-radius:3px;padding:1px 5px;font:14px/18px sans-serif';
+  tag.style.background=tint;
+  if(standalone){tag.style.left='50%';tag.style.top='50%';tag.style.transform='translate(-50%,-50%)'}
+  const arrow=document.createElement('span');arrow.textContent=Number.isFinite(angle)?'➤':'';
+  arrow.style.transform='rotate('+(angle-90)+'deg)';
+  tag.append(arrow,document.createTextNode(text));
+  icon.options.html=(standalone?'':icon.options.html+'<i style="position:absolute;left:13px;top:13px;width:29px;border-top:1px solid #68544c;transform-origin:left;transform:rotate(-32deg)"></i>')+tag.outerHTML;
+  return icon;
+ }
+ function shownSpeed(key,value,unit){
+  if(unit==='m/s'||unit==='cm/s'){
+   const wind=/wind|gust|viento/i.test(key);
+   return [value*(unit==='cm/s'?0.01:1)*(wind?3.6:1.94384449),wind?'km/h':'kt'];
+  }
+  return [value,unit];
+ }
  function glassPoint(size,color){
   return L.divIcon({className:'clima-hit',iconSize:[26,26],iconAnchor:[13,13],html:'<i class="clima-glass-dot" style="width:'+size+'px;height:'+size+'px;--tint:'+color+'"></i>'})
  }
@@ -97,11 +116,9 @@ THE SOFTWARE.
     const t=(end-start)/gap;target=[lat+(next[2]-lat)*t,lon+(next[3]-lon)*t];
    }
    const a=m.getLatLng();if(smooth&&(a.lat!==target[0]||a.lng!==target[1]))tracks.push([m,a,target]);else m.setLatLng(target);
-   const reading=bundle.argoReadings?.[file],level=id==='salt'?2:id==='temp'?1:0,r=style().range;
-   const near=reading&&level&&reading[0]<=10&&end-dayTime(day)<86400000;
-   const col=near?palette()[Math.max(0,Math.min(127,Math.round(127*(reading[level]-r[0])/(r[1]-r[0]))))]:null;
-   const tint=col?'rgb('+col.slice(0,3).join(',')+')':'#9bb9c4';if(m.tint!==tint){m.setIcon(glassPoint(12,tint));m.tint=tint}
-
+   const temp=bundle.argoReadings?.[file]?.[1],tint=stationTint('temp',temp,true);
+   const label=stationLabels.has('ARGO')?(Number.isFinite(temp)?format(temp,1)+' °C':'s/d'):'';
+   if(m.tint!==tint||m.label!==label){const icon=glassPoint(12,tint);m.setIcon(label?tagIcon(icon,label,NaN,tint):icon);registerHit(m);m.tint=tint;m.label=label}
    if(m.profileFile===file)continue;
    m.profileFile=file;
    const obs=bundle.argoReadings?.[file];
@@ -116,7 +133,7 @@ THE SOFTWARE.
     const values=await Promise.all(['temp','salt'].map(async key=>{
      const f=await average(layers[key].key,[when]);if(!f)return;
      const v=sample({id:key,layer:layers[key],field:f},lon,lat);
-     if(v)return layers[key].title+' '+format(v[2],2)+' '+layers[key].unit;
+     if(v)return layers[key].title+' '+format(shownSpeed('',v[2],layers[key].unit)[0],2)+' '+shownSpeed('',v[2],layers[key].unit)[1];
     }));
     if(m.isPopupOpen()&&m.getPopup().getContent()===html)m.setPopupContent(html+'<br>Modelo superficial del día: '+(values.filter(Boolean).join(' · ')||'sin cobertura'));
    };m.on('popupopen',m.compareProfile);
@@ -213,7 +230,6 @@ THE SOFTWARE.
   if(!metOn){metGroup.remove();return}
   metGroup.addTo(map);
   const end=Date.parse(stamp.length===10?stamp+'T23:59:59Z':stamp.slice(0,13)+':00Z');
-  const occupied=[];
   for(const site of bundle.redmet||[]){
    const values={};
    for(const day of site.days)for(const [key,reading] of Object.entries(day)){
@@ -222,27 +238,27 @@ THE SOFTWARE.
    const direction=values.WindDirection;
    const hasWind=direction&&end-direction[0]<86400000&&Number.isFinite(direction[1]);
    const alternative=['Temperature','DailyMaximum','RH','Pressure','Rain'].map(key=>values[key]).find(Boolean);
-   const symbol=hasWind?'↑':'●';
-   const speed=values.WindSpeed, fresh=speed&&end-speed[0]<86400000, kmh=fresh?speed[1]*3.6:null;
-   const range=id.startsWith('wind')?style().range:[0,75],scaled=fresh?Math.max(0,Math.min(127,Math.round(127*(kmh-range[0])/(range[1]-range[0])))):null;
-   const bg=scaled===null?'#426271':id.startsWith('wind')?'rgb('+palette()[scaled].slice(0,3).join(',')+')':['#244c7d','#257e91','#37964c','#a0a442','#c17848','#b74862'][Math.min(5,Math.floor(scaled*6/128))];
-   const screen=map.latLngToLayerPoint([site.lat,site.lon]);let offset=0;
-   while(occupied.some(p=>Math.abs(p.x-screen.x)<53&&Math.abs(p.y-screen.y-offset)<18))offset+=20;
-   occupied.push({x:screen.x,y:screen.y+offset});
-   const icon=L.divIcon({className:'',iconSize:[50,20],iconAnchor:[25,10-offset],html:'<span style="display:flex;box-sizing:border-box;width:50px;height:20px;justify-content:space-between;padding-inline:5px;font-variant-numeric:tabular-nums;align-items:center;gap:3px;border-radius:8px;font-size:10px;padding:1px 3px;color:white;border:1px solid #ffffff8c;backdrop-filter:blur(5px);background:color-mix(in srgb,'+bg+' 35%,#26384199);font-weight:bold"><b style="transform:rotate('+(hasWind?direction[1]+180:0)+'deg)">'+symbol+'</b>'+(speed?Math.round(speed[1]*3.6)+(fresh?'':'*'):alternative?Math.round(alternative[1])+({'°C':'°','hPa':'','%':'%','mm':'㎜'}[alternative[2]]||''):'s/d')+'</span>'});
+   const speed=values.WindSpeed, fresh=speed&&end-speed[0]<86400000;
+   const source=site.source||'REDMET',enabled=stationLabels.has(source);
+   if(source==='DMC'&&!enabled)continue;
+   const windKey=id.startsWith('wind')?id:'wind';
+   const hasSpeed=Number.isFinite(speed?.[1]);
+   const tint=stationTint(windKey,hasSpeed?speed[1]*3.6:null);
+   const icon=glassPoint(8,tint);
+   if(enabled)tagIcon(icon,hasSpeed?Math.round(speed[1]*3.6)+(fresh?'':'*'):'s/d',hasWind?direction[1]+180:NaN,tint,source==='DMC');
    const marker=L.marker([site.lat,site.lon],{icon,pane:'climaEstaciones',title:(site.source||'REDMET')+' · '+site.name}).addTo(metGroup);registerHit(marker);
    const card=document.createElement('div'),title=document.createElement('strong');title.textContent=(site.source||'REDMET')+' · '+site.name+(site.source==='DMC'?' · Hora del resumen UTC':'');card.append(title);
    const labels={DailyMaximum:'Máxima diaria del aire',WindDirection:'Viento desde',WindSpeed:'Viento',GustSpeed:'Ráfaga',Temperature:'Temperatura del aire',RH:'Humedad relativa',Rain:'Precipitación',Pressure:'Presión',DewPoint:'Punto de rocío',SolarRadiation:'Radiación solar',PAR:'Radiación PAR'};
    for(const [key,[time,value,unit]] of Object.entries(values)){
     const d=new Date(time).toISOString(),line=document.createElement('div');
-    line.textContent=(labels[key]||key)+' · '+format(value,2)+' '+unit+' · '+d.slice(8,10)+'-'+d.slice(5,7)+'-'+d.slice(0,4)+(key==='DailyMaximum'?'':' '+d.slice(11,16)+' UTC');card.append(line)
+    line.textContent=(labels[key]||key)+' · '+format(shownSpeed(key,value,unit)[0],2)+' '+shownSpeed(key,value,unit)[1]+' · '+d.slice(8,10)+'-'+d.slice(5,7)+'-'+d.slice(0,4)+(key==='DailyMaximum'?'':' '+d.slice(11,16)+' UTC');card.append(line)
    }
    if(!Object.keys(values).length)card.append(document.createElement('br'),'Sin lectura archivada para esta fecha');
    marker.bindTooltip(site.name+' · '+(speed?Math.round(speed[1]*3.6)+' km/h · '+new Date(speed[0]).toLocaleDateString('es-CL',{timeZone:'UTC'})+(fresh?'':' · última lectura anterior'):alternative?(alternative===values.DailyMaximum?'Máxima diaria · ':'')+format(alternative[1],1)+' '+alternative[2]+' · '+new Date(alternative[0]).toLocaleDateString('es-CL',{timeZone:'UTC'}):'Sin lectura registrada a esta fecha'));
    marker.on('click',()=>{let panel=q('[data-estacion]');if(!panel){panel=document.createElement('section');panel.dataset.estacion='';d.querySelector('.clima-body').append(panel)}panel.replaceChildren(card);
     const choose=document.createElement('select');choose.ariaLabel='Serie histórica de la estación';for(const key of Object.keys(values))choose.add(new Option(labels[key]||key,key));panel.append(choose);
     const chart=document.createElement('canvas');chart.width=310;chart.height=70;panel.append(chart);
-    const plot=()=>{const rows=site.days.map(day=>day[choose.value]).filter(r=>r&&r[0]<=end);const ctx=chart.getContext('2d');ctx.clearRect(0,0,310,70);if(!rows.length)return;const ys=rows.map(r=>r[1]),min=Math.min(...ys),max=Math.max(...ys);ctx.strokeStyle='#32a8bd';ctx.beginPath();rows.forEach(([x,y],i)=>{const px=5+300*(x-rows[0][0])/Math.max(1,rows.at(-1)[0]-rows[0][0]),py=49-45*(y-min)/Math.max(.001,max-min);if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py)});ctx.stroke();ctx.fillStyle=getComputedStyle(d).color;ctx.fillText(new Date(rows[0][0]).toLocaleDateString('es-CL')+' — '+new Date(rows.at(-1)[0]).toLocaleDateString('es-CL')+' · '+format(min,1)+'–'+format(max,1)+' '+rows[0][2],5,65)};choose.onchange=plot;plot();context.show('clima');panel.scrollIntoView({block:'nearest'})})
+    const plot=()=>{const rows=site.days.map(day=>day[choose.value]).filter(r=>r&&r[0]<=end).map(([t,v,u])=>[t,...shownSpeed(choose.value,v,u)]);const ctx=chart.getContext('2d');ctx.clearRect(0,0,310,70);if(!rows.length)return;const ys=rows.map(r=>r[1]),min=Math.min(...ys),max=Math.max(...ys);ctx.strokeStyle='#32a8bd';ctx.beginPath();rows.forEach(([x,y],i)=>{const px=5+300*(x-rows[0][0])/Math.max(1,rows.at(-1)[0]-rows[0][0]),py=49-45*(y-min)/Math.max(.001,max-min);if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py)});ctx.stroke();ctx.fillStyle=getComputedStyle(d).color;ctx.fillText(new Date(rows[0][0]).toLocaleDateString('es-CL')+' — '+new Date(rows.at(-1)[0]).toLocaleDateString('es-CL')+' · '+format(min,1)+'–'+format(max,1)+' '+rows[0][2],5,65)};choose.onchange=plot;plot();context.show('clima');panel.scrollIntoView({block:'nearest'})})
   }
  }
  function detailKey(l,stamps){return l.native&&stamps.every(t=>t>=l.native.start&&t<=l.native.end)?l.native.key:l.detail}
@@ -258,23 +274,27 @@ THE SOFTWARE.
   const hour=q('[data-period]').lastChild;hour.disabled=!hourly;hour.title=hourly?'Lecturas cada '+hourly:'Sin lecturas intradiarias en esta vista';
   const fields=q('[data-fields]');fields.replaceChildren();
   const choices=document.createElement('div');choices.style.cssText='grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap';
-  const clearBio=document.createElement('button');clearBio.textContent='Desactivar Bio';clearBio.disabled=!checked.size;clearBio.onclick=()=>{checked.clear();bioOpen=false;select(id in bio?lastBase:id)};choices.append(clearBio);
   for(const key of Object.keys(layers)){
    if(key in bio){
-    if(key==='no3'){const b=document.createElement('button');b.textContent='Bio';b.setAttribute('aria-pressed',String(checked.size>0));b.setAttribute('aria-expanded',bioOpen);b.onclick=()=>{bioOpen=!bioOpen;choices.style.display=bioOpen?'flex':'none';b.setAttribute('aria-expanded',bioOpen)};fields.append(b)}
+    if(key==='no3'){const b=document.createElement('button');b.textContent='Bio';b.setAttribute('aria-pressed',String(checked.size>0));b.setAttribute('aria-expanded',bioOpen);b.onclick=()=>{if(bioOpen){checked.clear();bioOpen=false;select(id in bio?lastBase:id)}else{bioOpen=true;menu()}};fields.append(b)}
     const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=checked.has(key);
     check.onchange=()=>{if(check.checked){checked.add(key);select(id==='mixed'?id:key)}else{checked.delete(key);select(id===key?[...checked].at(-1)||lastBase:id)}};
     label.style.color=bio[key];label.append(check,layers[key].title);choices.append(label);
    }else{const b=document.createElement('button');button(b,layers[key].title,layers[key].title,key===id);b.onclick=()=>select(key);fields.append(b)}
   }
-  if(id==='chl'){const controls=document.createElement('div');controls.style.gridColumn='1/-1';
-   for(const [title,rolling] of [['Imagen a imagen',false],['Últimas 10 imágenes',true]]){const b=document.createElement('button');button(b,title,title,imageMode&&mosaic===rolling);b.onclick=()=>{stop();imageMode=true;mosaic=rolling;menu()};controls.append(b)}fields.append(controls)}
-  const riverButton=document.createElement('button');button(riverButton,'FLOW','Caudal de las desembocaduras',riverOn);fields.append(riverButton);
+  if(checked.has('chl')){const b=document.createElement('button');button(b,mosaic?'10 imágenes':'Imagen a imagen','Alternar composición de clorofila',mosaic);b.onclick=()=>{mosaic=!mosaic;select('chl')};choices.append(b)}
+  const riverButton=document.createElement('button');button(riverButton,'FLOW','Caudal de las desembocaduras',riverOn);fields.append(riverButton,choices);
+  for(const name of ['SOTRacs','ARGO','DMC','REDMET']){
+   const toggle=document.createElement('button');button(toggle,name,'Mostrar etiquetas de '+name,stationLabels.has(name));fields.append(toggle);
+   toggle.onclick=()=>{if(stationLabels.has(name))stationLabels.delete(name);else stationLabels.add(name);
+    toggle.setAttribute('aria-pressed',String(stationLabels.has(name)));
+    const stamp=timeline()[index]?.stamps.at(-1);if(stamp){if(name==='ARGO')showFloats(stamp);else drawMet(stamp)}};
+  }
   const note=document.createElement('small');note.style.gridColumn='1/-1';note.hidden=!riverOn;
   note.textContent='FLOW · Media histórica mensual · '+format(lowFlow,2)+'–'+format(highFlow,2)+' m³/s · '+(id==='salt'?'Tono de salinidad baja: influencia estimada de agua dulce. La lectura en PSU es de Copernicus.':'Azul a rojo: caudal creciente en escala logarítmica.');
   fields.append(note);
   riverButton.onclick=()=>{riverOn=!riverOn;riverButton.setAttribute('aria-pressed',String(riverOn));note.hidden=!riverOn;q('.motion').disabled=!riverOn&&!layer().vector;drawRivers(timeline()[index].stamps.at(-1));size();preparePlumes()};
-  fields.append(choices);choices.style.display=bioOpen?'flex':'none';
+  choices.style.display=bioOpen?'flex':'none';
   q('.motion').disabled=!riverOn&&!layer().vector;slider.max=line.length-1;slider.value=index;
   legend();update(false);
  }
@@ -284,8 +304,15 @@ THE SOFTWARE.
  function hue(rgb){const [r,g,b]=rgb.map(v=>v/255),hi=Math.max(r,g,b),lo=Math.min(r,g,b),c=hi-lo,l=(hi+lo)/2;
   const h=!c?0:hi===r?(g-b)/c:hi===g?(b-r)/c+2:(r-g)/c+4;
   return [(h*60+360)%360,c?c/(1-Math.abs(2*l-1)):0,l]}
- function palette(){
-  const st=style(),[a,b]=st.colors.map(hex=>hue([1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))));
+ function stationTint(key,value,pastel=false){
+  if(!Number.isFinite(value))return '#a9b7bc';
+  const st=settings[key]||{range:[layers[key].min,layers[key].max],colors:['#244c7d','#b74862'],alpha:[100,100]};
+  const i=Math.max(0,Math.min(127,Math.round(127*(value-st.range[0])/(st.range[1]-st.range[0]))));
+  const rgb=palette(st)[i].slice(0,3).map(n=>Math.round(n+(255-n)*(pastel ? .48 : .24)));
+  return 'rgb('+rgb.join(',')+')';
+ }
+ function palette(st=style()){
+  const [a,b]=st.colors.map(hex=>hue([1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))));
   let delta=b[0]-a[0];if(delta>100&&a[0]>160&&b[0]>285)delta-=360;else if(delta>180)delta-=360;else if(delta< -180)delta+=360;
   return Array.from({length:128},(_,i)=>{const t=i/127,h=(a[0]+delta*t+360)%360,s=a[1]+(b[1]-a[1])*t,l=a[2]+(b[2]-a[2])*t;
    const ch=(1-Math.abs(2*l-1))*s,x=ch*(1-Math.abs((h/60)%2-1)),m=l-ch/2;
@@ -369,7 +396,7 @@ THE SOFTWARE.
  async function update(smooth,linkedRow){
   const sets=activeSets(),ticket=++revision,t=linkedRow||timeline()[index],l=layer();slider.value=index;
   const stamp=(period==='Semana'?'Semana del ':'')+(period==='Mes'?t.stamps[0]:t.key).replace(/^(\d{4})-(\d{2})-(\d{2})/,'$3-$2-$1').replace('T',' ')+(period.endsWith(' h')?':00 UTC':'');
-  q('.clima-readout output').textContent=stamp+(l.key==='air'&&mode==='Actual'&&t.stamps.at(-1).slice(0,10)>sets.air.analysisEnd?' · Pronóstico':'');slider.setAttribute('aria-valuetext',stamp);q('[data-caption]').textContent=l.title+' · '+(t.value==null?'Sin datos':format(t.value,2)+' '+l.unit);chart();
+  q('.clima-readout output').textContent=stamp+(l.key==='air'&&mode==='Actual'&&t.stamps.at(-1).slice(0,10)>sets.air.analysisEnd?' · Pronóstico':'');slider.setAttribute('aria-valuetext',stamp);q('[data-caption]').textContent=l.title+' · '+(t.value==null?'Sin datos':format(shownSpeed('',t.value,l.unit)[0],2)+' '+shownSpeed('',t.value,l.unit)[1]);chart();
   if(pane.hidden)return;showFloats(t.stamps.at(-1),smooth);drawMet(t.stamps.at(-1));drawRivers(t.stamps.at(-1));
   const images=id==='chl'&&period==='Imágenes',frames=images&&mosaic?timeline().slice(Math.max(0,index-9),index+1).map(row=>row.key):t.stamps;
   const bioDates=[...new Set(t.stamps.map(stamp=>stamp.slice(0,10)))];
@@ -769,7 +796,7 @@ THE SOFTWARE.
   const k=row*current.width+col,u=current.velocity[k*2],v=current.velocity[k*2+1];
   const speed=Math.hypot(u,v),bearing=(Math.atan2(u,v)*180/Math.PI+360)%360;
   const compass=['Norte','Noreste','Este','Sureste','Sur','Suroeste','Oeste','Noroeste'];
-  const reading=Number.isFinite(speed)?(speed<.001?'Sin dirección definida':('Hacia '+compass[Math.round(bearing/45)%8]+' · '+Math.round(bearing)%360+'° · '+format(speed,2)+' m/s')):'Sin cobertura';
+  const reading=Number.isFinite(speed)?(speed<.001?'Sin dirección definida':('Hacia '+compass[Math.round(bearing/45)%8]+' · '+Math.round(bearing)%360+'° · '+format(speed*1.94384449,2)+' kt')):'Sin cobertura';
   const origin=Number.isFinite(speed)?(current.estimated[k]?'Estimación espacial':'Modelo local'):'';
   L.popup({className:'clima-popup'}).setLatLng(e.latlng).setContent([layer().title,reading,origin,q('.clima-readout output').textContent].filter(Boolean).join('<br>')).openOn(map);
  });
@@ -801,7 +828,7 @@ THE SOFTWARE.
    if(selected<0)continue;
    chart(canvas,line,selected,view,null);
    const row=line[selected],date=s=>s.slice(0,10).split('-').reverse().join('-'),from=date(row.stamps[0]),to=date(row.stamps.at(-1));
-   caption.textContent=layer().title+' · '+(row.value==null?'Sin datos':format(row.value,2)+' '+layer().unit)+' · '+from+(from===to?'':' – '+to);
+   caption.textContent=layer().title+' · '+(row.value==null?'Sin datos':format(shownSpeed('',row.value,layer().unit)[0],2)+' '+shownSpeed('',row.value,layer().unit)[1])+' · '+from+(from===to?'':' – '+to);
    return;
   }
   canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);caption.textContent=layer().title+' · Sin datos para este período';
