@@ -25,7 +25,7 @@ THE SOFTWARE.
  const {layers,coast}=bundle;
  const activeSets=()=>mode==='Actual'&&bundle.actualSets?bundle.actualSets:bundle.sets;
  const d=document.createElement('section');d.id='climaVista';d.className='workspace-panel-v39';d.hidden=true;
- d.innerHTML='<header class="workspace-head-v39"><h2>Clima</h2><div class="context-actions-v39"><button data-clear title="Restablecer parámetros de Clima" aria-label="Restablecer parámetros de Clima"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></button><button data-min title="Minimizar hasta pasar el cursor" aria-label="Minimizar Clima">−</button><button data-close title="Cerrar menú de Clima" aria-label="Cerrar Clima">×</button></div></header><div class="clima-body"><div class="clima-bar"><div data-modes class="clima-modes"></div><div class="fleet-scale-buttons-v39" data-period></div><div class="clima-transport"><button data-prev></button><button data-play aria-label="Reproducir" title="Reproducir">▶</button><button data-next></button></div><div class="clima-options"><button class="motion"></button><button class="isobars" aria-pressed="true" aria-label="Isobaras de presión" title="Isobaras de presión"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2.2 3.1a.55.55 0 0 1 .55-.55h10.5a.55.55 0 0 1 0 1.1h-.55l-.85 1.7-.85-1.7h-.7l-.85 1.7-.85-1.7h-.7l-.85 1.7-.85-1.7h-.7l-.85 1.7-.85-1.7h-.7l-.85 1.7-.85-1.7h-.55a.55.55 0 0 1-.55-.55z"/></svg></button></div></div><div class="clima-time"><input type="range" min="0" step="1" value="0" aria-label="Línea de tiempo de Clima 2026"><div class="months"><span>Ene</span><span>Abr</span><span>Jul</span><span>Oct</span><span>Dic</span></div></div><div class="clima-readout"><output></output><span data-caption></span></div><figure><canvas data-chart width="340" height="90"></canvas></figure><div class="clima-fields" data-fields></div><div class="clima-legend"><div class="scale"><button data-end="0" title="Editar extremo inferior" aria-label="Editar extremo inferior"></button><button data-end="1" title="Editar extremo superior" aria-label="Editar extremo superior"></button><div class="clima-limits"><label>Mín. <input type="range" data-limit="0" aria-label="Mínimo de la escala"></label><label>Máx. <input type="range" data-limit="1" aria-label="Máximo de la escala"></label></div></div><div data-marks></div><div data-editor hidden><label>Color <input data-color type="color"></label><label>Opacidad <input data-opacity type="range" min="0" max="100"></label><output data-alpha></output><label>Modo de fusión <select data-blend><option value="normal">Normal</option><option value="multiply">Multiplicar</option><option value="screen">Trama</option><option value="overlay">Superponer</option><option value="darken">Oscurecer</option><option value="lighten">Aclarar</option><option value="soft-light">Luz suave</option><option value="hard-light">Luz fuerte</option><option value="color-dodge">Sobreexponer color</option><option value="color-burn">Subexponer color</option><option value="difference">Diferencia</option><option value="exclusion">Exclusión</option><option value="hue">Tono</option><option value="saturation">Saturación</option><option value="color">Color</option><option value="luminosity">Luminosidad</option></select></label><button data-done>Listo</button></div></div><small data-source></small></div>';document.body.append(d);
+ d.innerHTML='<header class="workspace-head-v39"><h2>Clima</h2><div class="context-actions-v39"><button data-clear title="Restablecer parámetros de Clima" aria-label="Restablecer parámetros de Clima"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></button><button data-min title="Minimizar hasta pasar el cursor" aria-label="Minimizar Clima">−</button><button data-close title="Cerrar menú de Clima" aria-label="Cerrar Clima">×</button></div></header><div class="clima-body"><div class="clima-bar"><div data-modes class="clima-modes"></div><div class="fleet-scale-buttons-v39" data-period></div><div class="clima-transport"><button data-prev></button><button data-play aria-label="Reproducir" title="Reproducir">▶</button><button data-next></button></div><div class="clima-options"><button class="motion"></button><button class="isobars" aria-pressed="true" aria-label="Isobaras de presión" title="Isobaras de presión"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2.2 3.1a.55.55 0 0 1 .55-.55h10.5a.55.55 0 0 1 0 1.1h-.55l-.85 1.7-.85-1.7h-.7l-.85 1.7-.85-1.7h-.7l-.85 1.7-.85-1.7h-.7l-.85 1.7-.85-1.7h-.7l-.85 1.7-.85-1.7h-.55a.55.55 0 0 1-.55-.55z"/></svg></button></div></div><div class="clima-time"><input type="range" min="0" step="1" value="0" aria-label="Línea de tiempo de Clima 2026"><div class="months"><span>Ene</span><span>Abr</span><span>Jul</span><span>Oct</span><span>Dic</span></div></div><div class="clima-readout"><output></output><span data-caption></span></div><figure><canvas data-chart width="340" height="90"></canvas></figure><div class="clima-fields" data-fields></div><div class="clima-legend"><div class="scale"><button data-end="0" title="Editar extremo inferior" aria-label="Editar extremo inferior"></button><button data-end="1" title="Editar extremo superior" aria-label="Editar extremo superior"></button><div class="clima-limits"><label>Mín. <input type="range" data-limit="0" aria-label="Mínimo de la escala"></label><label>Máx. <input type="range" data-limit="1" aria-label="Máximo de la escala"></label></div></div><div data-marks></div><div data-editor hidden><label>Color <input data-color type="color"></label><label>Opacidad <input data-opacity type="range" min="0" max="100"></label><output data-alpha></output><label>Modo de fusión <select data-blend><option value="normal">Normal</option><option value="multiply">Multiplicar</option><option value="screen">Trama</option><option value="overlay">Superponer</option><option value="darken">Oscurecer</option><option value="lighten">Aclarar</option><option value="soft-light">Luz suave</option><option value="hard-light">Luz fuerte</option><option value="color-dodge">Sobreexponer color</option><option value="color-burn">Subexponer color</option><option value="difference">Diferencia</option><option value="exclusion">Exclusión</option><option value="hue">Tono</option><option value="saturation">Saturación</option><option value="color">Color</option><option value="luminosity">Luminosidad</option></select></label><label>Mín. <input type="number" data-bound="0" style="width:5em"></label><label>Máx. <input type="number" data-bound="1" style="width:5em"></label><button data-done>Listo</button></div></div><small data-source></small></div>';document.body.append(d);
  const q=s=>d.querySelector(s),slider=q('.clima-time input'),play=q('[data-play]');
  function wheelTime(e){
   if(e.ctrlKey||!e.deltaY||slider.disabled)return;
@@ -61,12 +61,13 @@ THE SOFTWARE.
  function closeEditor(){editing=null;q('[data-editor]').hidden=true}
  let imageMode=false,mosaic=false;
  let bioOpen=false,argoOn=false;
- const stationPane=map.createPane('climaEstaciones');stationPane.style.cssText='pointer-events:none';stationPane.style.zIndex=String(Math.max(649,Number(map.getPane('rnaPointHitV52')&&getComputedStyle(map.getPane('rnaPointHitV52')).zIndex)||0)+1);
+ const stationPane=map.createPane('climaEstaciones');stationPane.style.cssText='pointer-events:none';stationPane.style.setProperty('z-index','2147483646','important');
  const stationLabels=new Set();
  function tagIcon(icon,text,angle,tint,standalone=false){
   const tag=document.createElement('span');
   tag.style.cssText='position:absolute;left:36px;top:-12px;display:flex;gap:5px;align-items:center;white-space:nowrap;background:#d6ae9e;color:#211d1b;border-radius:3px;padding:1px 5px;font:14px/18px sans-serif';
-  tag.style.background=tint;
+  tag.style.background=tint;tag.className='clima-station-label';tag.style.pointerEvents='auto';tag.style.touchAction='none';
+  if(text.includes('°C'))tag.style.font='bold 11px/16px sans-serif';
   if(standalone){tag.style.left='50%';tag.style.top='50%';tag.style.transform='translate(-50%,-50%)'}
   const arrow=document.createElement('span');arrow.textContent=Number.isFinite(angle)?'➤':'';
   arrow.style.transform='rotate('+(angle-90)+'deg)';
@@ -87,9 +88,14 @@ THE SOFTWARE.
  function detailBox(){let box=q('[data-estacion]');if(!box){box=document.createElement('section');box.dataset.estacion='';q('.clima-body').append(box)}context.show('clima');box.scrollIntoView({block:'nearest'});return box}
 
  // Own station activation before other module handlers on the map container.
- const hitMarkers=new WeakMap();
- function registerHit(marker){const el=marker.getElement();if(el)hitMarkers.set(el,marker)}
- stationPane.addEventListener('click',e=>{const marker=hitMarkers.get(e.target.closest('.leaflet-marker-icon'));if(marker){e.stopPropagation();marker.fire('click',{originalEvent:e,latlng:marker.getLatLng()})}},true);
+ const hitMarkers=new WeakMap(),labelOffsets=new Map();
+ function registerHit(marker){const el=marker.getElement();if(el){el.style.pointerEvents='auto';hitMarkers.set(el,marker);const tag=el.querySelector('.clima-station-label');if(tag){const key=marker.options.title,offset=labelOffsets.get(key)||[0,0];tag.style.translate=offset.join('px ')+'px';
+   tag.onpointerdown=e=>{delete tag.dataset.dragged;delete tag.dataset.activated;if(e.button!==0)return;e.stopPropagation();tag.setPointerCapture(e.pointerId);const x=e.clientX,y=e.clientY;let dragged=false;
+    tag.onpointermove=m=>{const dx=m.clientX-x,dy=m.clientY-y;if(Math.hypot(dx,dy)>3)dragged=true;if(dragged){const point=[offset[0]+dx,offset[1]+dy];labelOffsets.set(key,point);tag.style.translate=point.join('px ')+'px'}};
+    tag.onpointerup=up=>{up.stopPropagation();tag.onpointermove=null;tag.onpointerup=null;if(dragged){tag.dataset.dragged='1';registerHit(marker)}else{tag.dataset.activated='1';marker.fire('click',{originalEvent:up,latlng:marker.getLatLng()})}};
+    tag.onpointercancel=()=>{tag.onpointermove=null;tag.onpointerup=null}
+   };}}}
+ stationPane.addEventListener('click',e=>{const marker=hitMarkers.get(e.target.closest('.leaflet-marker-icon'));if(marker){e.stopPropagation();const tag=e.target.closest('.clima-station-label');if(tag?.dataset.dragged||tag?.dataset.activated){delete tag.dataset.dragged;delete tag.dataset.activated;return}marker.fire('click',{originalEvent:e,latlng:marker.getLatLng()})}},true);
  const floats=L.layerGroup(),markers=new Map();let tracks=[],trackStart=0,lastBase='wind';
  function moveFloats(now){if(!argoOn||!tracks.length)return;
   const f=Math.min(1,Math.max(0,(now-trackStart)/duration)),t=f*f*(3-2*f);
@@ -126,7 +132,12 @@ THE SOFTWARE.
    const units={DOXY:['Oxígeno','µmol/kg'],CHLA:['Clorofila','mg/m³'],NITRATE:['Nitrato','µmol/kg'],PH_IN_SITU_TOTAL:['pH','']};
    const extra=Object.entries(bundle.argoBGC?.[file]||{}).map(([key,[depth,value]])=>'<br>'+units[key][0]+' '+format(value,3)+' '+units[key][1]+' a '+format(depth,1)+' dbar').join('');
    const html='Argo '+wmo+' · '+agency+'<br>'+day.slice(6)+'-'+day.slice(4,6)+'-'+day.slice(0,4)+' · posición reportada '+format(lat,3)+', '+format(lon,3)+'<br>Movimiento interpolado entre perfiles. <br>'+values+extra+'<br><a target="_blank" rel="noopener" href="https://data-argo.ifremer.fr/dac/'+encodeURI(file)+'">Perfil vertical GDAC</a>';
-   m.bindPopup(html,{className:"clima-popup"});if(!m.stationClick){m.stationClick=()=>{detailBox().innerHTML=m.getPopup().getContent()};m.on("click",m.stationClick)}m.bindTooltip("Argo "+wmo+" · "+(obs?format(obs[1],2)+" °C":"Sin lectura validada"));
+   m.bindPopup(html,{className:"clima-popup"});if(!m.stationClick){m.stationClick=()=>{const box=detailBox();box.innerHTML=m.getPopup().getContent();
+    const rows=(bundle.argo||[]).filter(r=>r[0].split('/')[1]===wmo&&Number.isFinite(bundle.argoReadings?.[r[0]]?.[1])).map(r=>[dayTime(r[1]),bundle.argoReadings[r[0]][1]]).sort((a,b)=>a[0]-b[0]);
+    if(rows.length){const caption=document.createElement('small');caption.textContent='Temperatura registrada · °C · '+rows.length+' perfiles';box.append(caption);
+     const chart=document.createElement('canvas');chart.width=420;chart.height=85;chart.style.cssText='width:100%;height:auto;display:block';chart.title='Gira la rueda para recorrer el historial';chart.addEventListener('wheel',wheelTime,{passive:false});box.append(chart);
+     const ctx=chart.getContext('2d'),ys=rows.map(r=>r[1]),lo=Math.min(...ys),hi=Math.max(...ys),avg=ys.reduce((a,b)=>a+b,0)/ys.length,y=v=>67-58*(v-lo)/(hi-lo||1);ctx.fillStyle=getComputedStyle(box).color;ctx.fillText(format(hi),1,10);ctx.fillText(format(lo),1,67);ctx.strokeStyle='#8a999d';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(32,y(avg));ctx.lineTo(417,y(avg));ctx.stroke();ctx.fillStyle='#259eaf';for(const [t,v] of rows){const x=32+385*(t-rows[0][0])/Math.max(1,rows.at(-1)[0]-rows[0][0]);ctx.beginPath();ctx.arc(x,y(v),2.4,0,Math.PI*2);ctx.fill()}}
+    };m.on("click",m.stationClick)}m.bindTooltip("Argo "+wmo+" · "+(obs?format(obs[1],2)+" °C":"Sin lectura validada"));
    if(m.compareProfile)m.off('popupopen',m.compareProfile);
    m.compareProfile=async()=>{
     const when=day.slice(0,4)+'-'+day.slice(4,6)+'-'+day.slice(6);
@@ -185,14 +196,18 @@ THE SOFTWARE.
    const hue=220*(1-strength),color=id==='salt'?style().colors[0]:'hsl('+hue+' 88% 54%)';
    for(const ray of outletRoutes(site)){
     const a=map.latLngToContainerPoint(ray.start),b=map.latLngToContainerPoint(ray.end);
-    const reach=Math.min(1,(1+15*strength)/ray.length),dx=(b.x-a.x)*reach,dy=(b.y-a.y)*reach;
+    let exposure=1;
+    if(current?.plumeFields){const north=ray.end[0]-ray.start[0],east=(ray.end[1]-ray.start[1])*Math.cos(ray.start[0]*Math.PI/180),norm=Math.hypot(north,east)||1;
+     for(const [key,field,weight] of current.plumeFields){if(!field||!layers[key].vector)continue;const v=sample({id:key,field,layer:layers[key]},(ray.start[1]+ray.end[1])/2,(ray.start[0]+ray.end[0])/2);if(v){const len=Math.hypot(v[0],v[1]);if(len)exposure+=weight*(v[0]*east+v[1]*north)/(len*norm)}}
+    }
+    const reach=Math.min(1,(1+15*strength)*exposure/ray.length),dx=(b.x-a.x)*reach,dy=(b.y-a.y)*reach;
     if(Math.max(a.x,a.x+dx)<-5||Math.min(a.x,a.x+dx)>sz.x+5||Math.max(a.y,a.y+dy)<-5||Math.min(a.y,a.y+dy)>sz.y+5)continue;
     const length=Math.hypot(dx,dy);if(length<1)continue;
     const grad=ctx.createLinearGradient(a.x,a.y,a.x+dx,a.y+dy);
     grad.addColorStop(0,color);grad.addColorStop(1,'transparent');
     ctx.strokeStyle=grad;ctx.lineWidth=Math.max(2,length*.13);ctx.globalAlpha=.65;
     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(a.x+dx,a.y+dy);ctx.stroke();
-    plumeTracks.push({a,dx,dy,length,speed:3+25*strength,phase:(site.id*.618+ray.end[0]*13)%1});
+    plumeTracks.push({a,dx,dy,length,speed:2+45*strength**1.5,phase:(site.id*.618+ray.end[0]*13)%1});
    }
   }
   ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-in';ctx.drawImage(waterMask(),0,0);
@@ -245,7 +260,7 @@ THE SOFTWARE.
    const hasSpeed=Number.isFinite(speed?.[1]);
    const tint=stationTint(windKey,hasSpeed?speed[1]*3.6:null);
    const icon=glassPoint(8,tint);
-   if(enabled)tagIcon(icon,hasSpeed?Math.round(speed[1]*3.6)+(fresh?'':'*'):'s/d',hasWind?direction[1]+180:NaN,tint,source==='DMC');
+   if(enabled)tagIcon(icon,hasSpeed?Math.round(speed[1]*3.6)+(fresh?'':'*'):alternative?format(alternative[1],1)+' '+alternative[2]:'s/d',hasSpeed&&hasWind?direction[1]+180:NaN,tint,source==='DMC');
    const marker=L.marker([site.lat,site.lon],{icon,pane:'climaEstaciones',title:(site.source||'REDMET')+' · '+site.name}).addTo(metGroup);registerHit(marker);
    const card=document.createElement('div'),title=document.createElement('strong');title.textContent=(site.source||'REDMET')+' · '+site.name+(site.source==='DMC'?' · Hora del resumen UTC':'');card.append(title);
    const labels={DailyMaximum:'Máxima diaria del aire',WindDirection:'Viento desde',WindSpeed:'Viento',GustSpeed:'Ráfaga',Temperature:'Temperatura del aire',RH:'Humedad relativa',Rain:'Precipitación',Pressure:'Presión',DewPoint:'Punto de rocío',SolarRadiation:'Radiación solar',PAR:'Radiación PAR'};
@@ -293,14 +308,14 @@ THE SOFTWARE.
   const note=document.createElement('small');note.style.gridColumn='1/-1';note.hidden=!riverOn;
   note.textContent='FLOW · Media histórica mensual · '+format(lowFlow,2)+'–'+format(highFlow,2)+' m³/s · '+(id==='salt'?'Tono de salinidad baja: influencia estimada de agua dulce. La lectura en PSU es de Copernicus.':'Azul a rojo: caudal creciente en escala logarítmica.');
   fields.append(note);
-  riverButton.onclick=()=>{riverOn=!riverOn;riverButton.setAttribute('aria-pressed',String(riverOn));note.hidden=!riverOn;q('.motion').disabled=!riverOn&&!layer().vector;drawRivers(timeline()[index].stamps.at(-1));size();preparePlumes()};
+  riverButton.onclick=()=>{riverOn=!riverOn;riverButton.setAttribute('aria-pressed',String(riverOn));note.hidden=!riverOn;q('.motion').disabled=!riverOn&&!layer().vector;drawRivers(timeline()[index].stamps.at(-1));size();preparePlumes();if(id==='salt')update(false)};
   choices.style.display=bioOpen?'flex':'none';
   q('.motion').disabled=!riverOn&&!layer().vector;slider.max=line.length-1;slider.value=index;
   legend();update(false);
  }
  function select(key){stop();closeEditor();if(!(key in bio))lastBase=key;id=key;imageMode=key==='chl';menu()}
  const format=(n,dec=1)=>n.toLocaleString('es-CL',{maximumFractionDigits:dec});
- function style(){return settings[id]??={blend:'normal',range:[layer().min,marine()?Math.round(layer().max*1.94384)/1.94384:layer().max],colors:['#244c7d','#b74862'],alpha:id.startsWith('wind')?[15,55]:[65,78]}}
+ function style(){return settings[id]??={blend:'normal',range:[layer().min,marine()?Math.round(layer().max*1.94384)/1.94384:layer().max],colors:['mixed','o2'].includes(id)?['#b74862','#244c7d']:['#244c7d','#b74862'],alpha:id.startsWith('wind')?[15,55]:[65,78]}}
  function hue(rgb){const [r,g,b]=rgb.map(v=>v/255),hi=Math.max(r,g,b),lo=Math.min(r,g,b),c=hi-lo,l=(hi+lo)/2;
   const h=!c?0:hi===r?(g-b)/c:hi===g?(b-r)/c+2:(r-g)/c+4;
   return [(h*60+360)%360,c?c/(1-Math.abs(2*l-1)):0,l]}
@@ -313,7 +328,7 @@ THE SOFTWARE.
  }
  function palette(st=style()){
   const [a,b]=st.colors.map(hex=>hue([1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))));
-  let delta=b[0]-a[0];if(delta>100&&a[0]>160&&b[0]>285)delta-=360;else if(delta>180)delta-=360;else if(delta< -180)delta+=360;
+  let delta=b[0]-a[0];if(a[0]>285&&b[0]>160&&b[0]<250&&delta< -100)delta+=360;else if(delta>100&&a[0]>160&&b[0]>285)delta-=360;else if(delta>180)delta-=360;else if(delta< -180)delta+=360;
   return Array.from({length:128},(_,i)=>{const t=i/127,h=(a[0]+delta*t+360)%360,s=a[1]+(b[1]-a[1])*t,l=a[2]+(b[2]-a[2])*t;
    const ch=(1-Math.abs(2*l-1))*s,x=ch*(1-Math.abs((h/60)%2-1)),m=l-ch/2;
    const v=[[ch,x,0],[x,ch,0],[0,ch,x],[0,x,ch],[x,0,ch],[ch,0,x]][Math.floor(h/60)%6];return [...v.map(n=>Math.round((n+m)*255)),Math.round((st.alpha[0]+(st.alpha[1]-st.alpha[0])*t)*2.55)]});
@@ -327,6 +342,7 @@ THE SOFTWARE.
   for(const input of d.querySelectorAll('[data-limit]')){
    const end=Number(input.dataset.limit);
    input.min=Math.round(l.min*f);input.max=Math.max(+input.min+1,Math.round(l.max*f));input.step=1;input.value=Math.round((end?hi:lo)*f);
+   const field=q('[data-bound="'+end+'"]');field.value=input.value;field.min=input.min;field.max=input.max;
    input.title=(end?'Máximo ':'Mínimo ')+format((end?hi:lo)*f,2)+' '+unit;input.setAttribute('aria-valuetext',input.title);
   }
   const marks=q('[data-marks]');marks.replaceChildren();
@@ -335,7 +351,10 @@ THE SOFTWARE.
  for(const input of d.querySelectorAll('[data-limit]'))input.oninput=()=>{
   const end=Number(input.dataset.limit),range=style().range,factor=marine()?1.94384:1,step=1/factor;
   range[end]=end?Math.max(+input.value/factor,range[0]+step):Math.min(+input.value/factor,range[1]-step);
-  legend();cancelAnimationFrame(recolorFrame);recolorFrame=requestAnimationFrame(()=>{
+  legend();
+ };
+ for(const field of d.querySelectorAll('[data-bound]'))field.onchange=()=>{const limit=q('[data-limit="'+field.dataset.bound+'"]');if(Number.isFinite(field.valueAsNumber)){limit.value=field.value;limit.oninput();limit.onchange()}else legend()};
+ for(const input of d.querySelectorAll('[data-limit]'))input.onchange=()=>{cancelAnimationFrame(recolorFrame);recolorFrame=requestAnimationFrame(()=>{
    if(current?.id!==id)return;current.texture=texture(current,true);
    if(previous?.id===id)previous.texture=texture(previous,true);paint(previous?fraction:1);
   })
@@ -356,8 +375,24 @@ THE SOFTWARE.
   const values=line.flatMap(t=>[t.value,t.ref]).filter(Number.isFinite);if(!values.length)return;
   const lo=Math.min(...values),hi=Math.max(...values),x=i=>34+i*(w-46)/Math.max(1,line.length-1),y=v=>8+(hi-v)/(hi-lo||1)*(h-26);
   ctx.font='10px Arial';ctx.fillStyle=getComputedStyle(c).color;ctx.fillText(format(hi),1,13);ctx.fillText(format(lo),1,h-13);
-  for(const key of ['ref','value']){ctx.strokeStyle=key==='ref'?'#899599':'#219eb0';ctx.setLineDash(key==='ref'?[4,3]:[]);ctx.beginPath();let first=true;
-   line.forEach((t,i)=>{if(t[key]==null){first=true;return}if(first)ctx.moveTo(x(i),y(t[key]));else ctx.lineTo(x(i),y(t[key]));first=false});ctx.stroke()}
+  let refs=line.map(row=>row.ref);
+  if(['temp','salt','mixed'].includes(id)&&l.referenceTitle?.includes('mensual')&&line.length>12){
+   const monthly=new Map();for(const row of line){const date=row.stamps[0].slice(0,7);if(Number.isFinite(row.ref)&&!monthly.has(date))monthly.set(date,row.ref)}
+   const anchors=[...monthly].map(([m,v])=>[Date.parse(m+'-15T12:00Z'),v]).sort((a,b)=>a[0]-b[0]);
+   refs=line.map((row,i)=>{if(!Number.isFinite(row.ref))return null;const t=Date.parse(row.stamps[0].slice(0,10)+'T12:00Z'),n=anchors.findIndex(a=>a[0]>=t);if(n<1)return row.ref;const [a,b]=anchors.slice(n-1,n+1);return b[0]-a[0]<32*86400000?a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]):row.ref})
+  }
+  for(const key of ['value','ref']){
+   let points=[];
+   function drawRun(){
+    if(!points.length)return;
+    const path=new Path2D();path.moveTo(...points[0]);
+    for(let i=1;i<points.length;i++){const [ax,ay]=points[i-1],[bx,by]=points[i],mid=(ax+bx)/2;path.bezierCurveTo(mid,ay,mid,by,bx,by)}
+    ctx.setLineDash(key==='ref'?[3,4]:[]);ctx.strokeStyle=key==='ref'?'#899599':'#219eb0';ctx.stroke(path);
+    if(key==='value'){path.lineTo(points.at(-1)[0],h-13);path.lineTo(points[0][0],h-13);path.closePath();const fade=ctx.createLinearGradient(0,7,0,h-13);fade.addColorStop(0,'#219eb04d');fade.addColorStop(1,'#219eb000');ctx.fillStyle=fade;ctx.fill(path)}
+    points=[];
+   }
+   line.forEach((t,i)=>{const v=key==='ref'?refs[i]:t.value;if(Number.isFinite(v))points.push([x(i),y(v)]);else drawRun()});drawRun()
+  }
   ctx.setLineDash([]);ctx.strokeStyle='#be824c';ctx.beginPath();ctx.moveTo(x(indexAt),2);ctx.lineTo(x(indexAt),h-12);ctx.stroke();
   if(line[indexAt].value!=null){ctx.fillStyle='#219eb0';ctx.beginPath();ctx.arc(x(indexAt),y(line[indexAt].value),3,0,Math.PI*2);ctx.fill()}
   ctx.fillStyle=getComputedStyle(c).color;marks?.replaceChildren();
@@ -403,7 +438,9 @@ THE SOFTWARE.
   const detailName=images?null:detailKey(l,t.stamps);
   const [field,outer,air,overlays,detail]=await Promise.all([images?average('chlNative',frames,mosaic):average(l.key,t.stamps),marine()?average('outer',t.stamps):null,airAt(t.stamps),Promise.all([...checked].filter(k=>k!==id).map(async k=>[k,await average(k,bioDates),detailKey(layers[k],bioDates)?await average(detailKey(layers[k],bioDates),bioDates):null])),detailName?average(detailName,t.stamps):null]);
   if(ticket!==revision||pane.hidden)return;
-  const was=current;current={id,field,outer,air,overlays,detail,layer:l};previous=smooth&&was?.id===id&&was.field&&field?was:null;
+  const plumeFields=riverOn&&id==='salt'?await Promise.all([['total',.32],['tide',.12],['wave',.1]].map(async ([k,w])=>[k,await average(layers[k].key,bioDates),w])):null;
+  if(ticket!==revision)return;
+  const was=current;current={id,plumeFields,field,outer,air,overlays,detail,layer:l};previous=smooth&&was?.id===id&&was.field&&field?was:null;
   pressureToggle.title=air?'Isobaras de presión · hPa':'Isobaras de presión · sin datos';
   const first=t.stamps[0].slice(0,10),last=t.stamps.at(-1).slice(0,10),lastERA=sets.air.lastERA;
   const projected=last>sets.air.analysisEnd;
