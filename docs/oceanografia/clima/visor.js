@@ -28,7 +28,7 @@ THE SOFTWARE.
  d.innerHTML='<header class="workspace-head-v39"><h2>Clima</h2><div class="context-actions-v39"><button data-clear title="Restablecer parámetros de Clima" aria-label="Restablecer parámetros de Clima"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></button><button data-min title="Minimizar hasta pasar el cursor" aria-label="Minimizar Clima">−</button><button data-close title="Cerrar menú de Clima" aria-label="Cerrar Clima">×</button></div></header><div class="clima-body"><div class="clima-bar"><div data-modes class="clima-modes"></div><div class="fleet-scale-buttons-v39" data-period></div><div class="clima-transport"><button data-prev></button><button data-play aria-label="Reproducir" title="Reproducir">▶</button><button data-next></button></div><div class="clima-options"><button class="motion"></button><button class="isobars" aria-pressed="true" aria-label="Isobaras de presión" title="Isobaras de presión"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2.2 3.1a.55.55 0 0 1 .55-.55h10.5a.55.55 0 0 1 0 1.1h-.55l-.85 1.7-.85-1.7h-.7l-.85 1.7-.85-1.7h-.7l-.85 1.7-.85-1.7h-.7l-.85 1.7-.85-1.7h-.7l-.85 1.7-.85-1.7h-.55a.55.55 0 0 1-.55-.55z"/></svg></button></div></div><div class="clima-time"><input type="range" min="0" step="1" value="0" aria-label="Línea de tiempo de Clima 2026"><div class="months"><span>Ene</span><span>Abr</span><span>Jul</span><span>Oct</span><span>Dic</span></div></div><div class="clima-readout"><output></output><span data-caption></span></div><figure><canvas data-chart width="340" height="90"></canvas></figure><div class="clima-fields" data-fields></div><div class="clima-legend"><div class="scale"><button data-end="0" title="Editar extremo inferior" aria-label="Editar extremo inferior"></button><button data-end="1" title="Editar extremo superior" aria-label="Editar extremo superior"></button><div class="clima-limits"><label>Mín. <input type="range" data-limit="0" aria-label="Mínimo de la escala"></label><label>Máx. <input type="range" data-limit="1" aria-label="Máximo de la escala"></label></div></div><div data-marks></div><div data-editor hidden><label>Color <input data-color type="color"></label><label>Opacidad <input data-opacity type="range" min="0" max="100"></label><output data-alpha></output><label>Modo de fusión <select data-blend><option value="normal">Normal</option><option value="multiply">Multiplicar</option><option value="screen">Trama</option><option value="overlay">Superponer</option><option value="darken">Oscurecer</option><option value="lighten">Aclarar</option><option value="soft-light">Luz suave</option><option value="hard-light">Luz fuerte</option><option value="color-dodge">Sobreexponer color</option><option value="color-burn">Subexponer color</option><option value="difference">Diferencia</option><option value="exclusion">Exclusión</option><option value="hue">Tono</option><option value="saturation">Saturación</option><option value="color">Color</option><option value="luminosity">Luminosidad</option></select></label><label>Mín. <input type="number" data-bound="0" style="width:5em"></label><label>Máx. <input type="number" data-bound="1" style="width:5em"></label><button data-done>Listo</button></div></div><small data-source></small></div>';document.body.append(d);
  const q=s=>d.querySelector(s),slider=q('.clima-time input'),play=q('[data-play]');
  function wheelTime(e){
-  if(e.ctrlKey||!e.deltaY||slider.disabled)return;
+  if(e.shiftKey&&e.deltaY){e.preventDefault();e.stopPropagation();zoom=Math.min(32,Math.max(1,zoom*(e.deltaY<0?1.5:1/1.5)));chart();refreshStation?.();return}if(e.ctrlKey||!e.deltaY||slider.disabled)return;
   e.preventDefault();e.stopPropagation();
   const last=slider.value;slider.valueAsNumber+=Math.sign(e.deltaY)*(Number(slider.step)||1);
   if(slider.value!==last)slider.dispatchEvent(new Event('input',{bubbles:true}));
@@ -51,6 +51,21 @@ THE SOFTWARE.
  let current=null,previous=null,started=0,fraction=1,moving=true,showPressure=true,editing=null;
  let lons=[],lats=[],particles=[],lastFrame=0,lastPaint=0;
  let hold=4200,duration=hold;const speed=document.createElement("select");speed.setAttribute("aria-label","Velocidad de reproducción");for(const n of [1,2,3,5])speed.add(new Option(n+"×",n));q(".clima-transport").append(speed);speed.onchange=()=>{hold=duration=4200/Number(speed.value)};const settings={},cache=new Map();
+ for(const [key,series] of Object.entries(/*resumenOctubre*/{})){
+  const views=layers[key]?.views?.Histórico;if(!views)continue;
+  for(const period of ['Día','Semana','Mes']){
+   const groups=new Map();
+   for(const [stamp,value] of Object.entries(series)){
+    let k=stamp;if(period==='Mes')k=k.slice(0,7);
+    if(period==='Semana'){const date=new Date(stamp+'T12:00Z');date.setUTCDate(date.getUTCDate()-(date.getUTCDay()+6)%7);k=date.toISOString().slice(0,10)}
+    if(!groups.has(k))groups.set(k,{key:k,stamps:[],value:0,ref:null});
+    const row=groups.get(k);row.stamps.push(stamp);row.value+=value
+   }
+   const added=[...groups.values()].sort((a,b)=>a.key.localeCompare(b.key));for(const r of added)r.value/=r.stamps.length;
+   if(added.at(-1)?.key===views[period][0]?.key){const a=added.pop(),b=views[period][0];b.value=(a.value*a.stamps.length+(b.value||0)*b.stamps.length)/(a.stamps.length+b.stamps.length);b.stamps=[...a.stamps,...b.stamps]}
+   views[period]=added.concat(views[period])
+  }
+ }
  const layer=()=>layers[id],timeline=()=>layer().views[mode][period];
  const marine=()=>id==='total'||id==='tide';
  const transportGlyphs={"Histórico": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-clock-history\" viewBox=\"0 0 16 16\">\n  <path d=\"M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976q.576.129 1.126.342zm1.37.71a7 7 0 0 0-.439-.27l.493-.87a8 8 0 0 1 .979.654l-.615.789a7 7 0 0 0-.418-.302zm1.834 1.79a7 7 0 0 0-.653-.796l.724-.69q.406.429.747.91zm.744 1.352a7 7 0 0 0-.214-.468l.893-.45a8 8 0 0 1 .45 1.088l-.95.313a7 7 0 0 0-.179-.483m.53 2.507a7 7 0 0 0-.1-1.025l.985-.17q.1.58.116 1.17zm-.131 1.538q.05-.254.081-.51l.993.123a8 8 0 0 1-.23 1.155l-.964-.267q.069-.247.12-.501m-.952 2.379q.276-.436.486-.908l.914.405q-.24.54-.555 1.038zm-.964 1.205q.183-.183.35-.378l.758.653a8 8 0 0 1-.401.432z\"/>\n  <path d=\"M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z\"/>\n  <path d=\"M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5\"/>\n</svg>", "Actual": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-calendar-week\" viewBox=\"0 0 16 16\">\n  <path d=\"M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-5 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z\"/>\n  <path d=\"M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z\"/>\n</svg>", "◀◀": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-rewind-btn-fill\" viewBox=\"0 0 16 16\">\n  <path d=\"M0 4v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2m7.729 1.055A.5.5 0 0 1 8 5.5v1.886l3.21-2.293A.5.5 0 0 1 12 5.5v5a.5.5 0 0 1-.79.407L8 8.614V10.5a.5.5 0 0 1-.79.407l-3.5-2.5a.5.5 0 0 1 0-.814l3.5-2.5a.5.5 0 0 1 .519-.038\"/>\n</svg>", "▶": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-play-btn-fill\" viewBox=\"0 0 16 16\">\n  <path d=\"M0 12V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2m6.79-6.907A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814z\"/>\n</svg>", "Ⅱ": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-pause-btn-fill\" viewBox=\"0 0 16 16\">\n  <path d=\"M0 12V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2m6.25-7C5.56 5 5 5.56 5 6.25v3.5a1.25 1.25 0 1 0 2.5 0v-3.5C7.5 5.56 6.94 5 6.25 5m3.5 0c-.69 0-1.25.56-1.25 1.25v3.5a1.25 1.25 0 1 0 2.5 0v-3.5C11 5.56 10.44 5 9.75 5\"/>\n</svg>", "▶▶": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-fast-forward-btn-fill\" viewBox=\"0 0 16 16\">\n  <path d=\"M0 4v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2m4.271 1.055a.5.5 0 0 1 .52.038L8 7.386V5.5a.5.5 0 0 1 .79-.407l3.5 2.5a.5.5 0 0 1 0 .814l-3.5 2.5A.5.5 0 0 1 8 10.5V8.614l-3.21 2.293A.5.5 0 0 1 4 10.5v-5a.5.5 0 0 1 .271-.445\"/>\n</svg>", "≋": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path fill-rule=\"evenodd\" d=\"M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm4.65 1.1a.65.65 0 0 1 .65-.65h6.4a.65.65 0 0 1 0 1.3H5.3a.65.65 0 0 1-.65-.65zm-1.15 2.9a.65.65 0 0 1 .65-.65h6.1a.65.65 0 0 1 0 1.3H4.15A.65.65 0 0 1 3.5 8zm1.8 2.9a.65.65 0 0 1 .65-.65h4.8a.65.65 0 0 1 0 1.3h-4.8a.65.65 0 0 1-.65-.65z\"/></svg>"};
@@ -62,7 +77,17 @@ THE SOFTWARE.
  let imageMode=false,mosaic=false;
  let bioOpen=false,argoOn=false;
  const stationPane=map.createPane('climaEstaciones');stationPane.style.cssText='pointer-events:none';stationPane.style.setProperty('z-index','2147483646','important');
- const stationLabels=new Set();
+ const stationLabels=new Set();let stationKey='',selectedMetric='',zoom=1,refreshStation=null;
+ function stationChart(panel,series){
+  const keys=Object.keys(series);if(!keys.length)return;
+  const choose=document.createElement('select');choose.ariaLabel='Parámetro de la estación';keys.forEach(k=>choose.add(new Option(k,k)));choose.value=keys.includes(selectedMetric)?selectedMetric:keys[0];panel.append(choose);
+  const c=document.createElement('canvas');c.style.cssText='width:100%;height:90px;display:block';panel.append(c);c.addEventListener('wheel',wheelTime,{passive:false});
+  const plot=()=>{selectedMetric=choose.value;const line=timeline(),times=line.map(r=>Date.parse(r.stamps[0].length===13?r.stamps[0]+':00Z':r.stamps[0])),values=line.map(()=>[]);for(const [t,v] of series[selectedMetric]){
+   let a=0,b=times.length;while(a<b){const m=(a+b)>>1;if(times[m]<=t)a=m+1;else b=m}if(a&&t<times.at(-1)+(times.at(-1)-times.at(-2)||86400000)&&Number.isFinite(v))values[a-1].push(v)}
+   chart(c,line.map((r,i)=>({...r,value:values[i].length?values[i].reduce((a,b)=>a+b,0)/values[i].length:null,ref:null})),index,mode,null);
+  };choose.onchange=plot;plot()
+ }
+ const magnify=document.createElement('div');for(const [symbol,mult] of [['−',.5],['+',2]]){const b=document.createElement('button');b.textContent=symbol;b.title=mult>1?'Ampliar período del gráfico':'Reducir ampliación';b.onclick=()=>{zoom=Math.max(1,Math.min(16,zoom*mult));chart();refreshStation?.()};magnify.append(b)}q('[data-chart]').after(magnify);
  function tagIcon(icon,text,angle,tint,standalone=false){
   const tag=document.createElement('span');
   tag.style.cssText='position:absolute;left:36px;top:-12px;display:flex;gap:5px;align-items:center;white-space:nowrap;background:#d6ae9e;color:#211d1b;border-radius:3px;padding:1px 5px;font:14px/18px sans-serif';
@@ -72,7 +97,7 @@ THE SOFTWARE.
   const arrow=document.createElement('span');arrow.textContent=Number.isFinite(angle)?'➤':'';
   arrow.style.transform='rotate('+(angle-90)+'deg)';
   tag.append(arrow,document.createTextNode(text));
-  icon.options.html=(standalone?'':icon.options.html+'<i style="position:absolute;left:13px;top:13px;width:29px;border-top:1px solid #68544c;transform-origin:left;transform:rotate(-32deg)"></i>')+tag.outerHTML;
+  icon.options.html=icon.options.html+tag.outerHTML;
   return icon;
  }
  function shownSpeed(key,value,unit){
@@ -85,15 +110,31 @@ THE SOFTWARE.
  function glassPoint(size,color){
   return L.divIcon({className:'clima-hit',iconSize:[26,26],iconAnchor:[13,13],html:'<i class="clima-glass-dot" style="width:'+size+'px;height:'+size+'px;--tint:'+color+'"></i>'})
  }
- function detailBox(){let box=q('[data-estacion]');if(!box){box=document.createElement('section');box.dataset.estacion='';q('.clima-body').append(box)}context.show('clima');box.scrollIntoView({block:'nearest'});return box}
+ function detailBox(reveal=true){let box=q('[data-estacion]');if(!box){box=document.createElement('section');box.dataset.estacion='';q('.clima-body').append(box)}if(reveal){context.show('clima');box.scrollIntoView({block:'nearest'})}return box}
 
  // Own station activation before other module handlers on the map container.
  const hitMarkers=new WeakMap(),labelOffsets=new Map();
- function registerHit(marker){const el=marker.getElement();if(el){el.style.pointerEvents='auto';hitMarkers.set(el,marker);const tag=el.querySelector('.clima-station-label');if(tag){const key=marker.options.title,offset=labelOffsets.get(key)||[0,0];tag.style.translate=offset.join('px ')+'px';
-   tag.onpointerdown=e=>{delete tag.dataset.dragged;delete tag.dataset.activated;if(e.button!==0)return;e.stopPropagation();tag.setPointerCapture(e.pointerId);const x=e.clientX,y=e.clientY;let dragged=false;
-    tag.onpointermove=m=>{const dx=m.clientX-x,dy=m.clientY-y;if(Math.hypot(dx,dy)>3)dragged=true;if(dragged){const point=[offset[0]+dx,offset[1]+dy];labelOffsets.set(key,point);tag.style.translate=point.join('px ')+'px'}};
-    tag.onpointerup=up=>{up.stopPropagation();tag.onpointermove=null;tag.onpointerup=null;if(dragged){tag.dataset.dragged='1';registerHit(marker)}else{tag.dataset.activated='1';marker.fire('click',{originalEvent:up,latlng:marker.getLatLng()})}};
-    tag.onpointercancel=()=>{tag.onpointermove=null;tag.onpointerup=null}
+ function stationLeader(marker,el,tag){
+  if(!/^(SOTRACS|REDMET|DMC)/i.test(marker.options.title))return;
+  const ns='http://www.w3.org/2000/svg';
+  let svg=el.querySelector('.station-leader');
+  if(!svg){
+   svg=document.createElementNS(ns,'svg');svg.setAttribute('class','station-leader');
+   svg.style.cssText='position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none';
+   const line=document.createElementNS(ns,'line');line.setAttribute('stroke','#68544c');line.setAttribute('stroke-width','1.3');
+   svg.append(line);el.prepend(svg);
+  }
+  const box=el.getBoundingClientRect(),label=tag.getBoundingClientRect(),[x,y]=marker.options.icon.options.iconAnchor;
+  const line=svg.firstChild;
+  line.setAttribute('x1',x);line.setAttribute('y1',y);
+  line.setAttribute('x2',Math.min(label.right,Math.max(label.left,box.left+x))-box.left);
+  line.setAttribute('y2',Math.min(label.bottom,Math.max(label.top,box.top+y))-box.top);
+ }
+ function registerHit(marker){const el=marker.getElement();if(el){el.style.pointerEvents='auto';hitMarkers.set(el,marker);const tag=el.querySelector('.clima-station-label');if(tag){const key=marker.options.title,offset=labelOffsets.get(key)||(/^DMC/i.test(key)?[33,-16]:[0,0]);tag.style.translate=offset.join('px ')+'px';stationLeader(marker,el,tag);
+   tag.onpointerdown=e=>{delete tag.dataset.dragged;delete tag.dataset.activated;if(e.button!==0)return;e.preventDefault();e.stopPropagation();const pan=map.dragging.enabled();if(pan)map.dragging.disable();const restore=()=>{if(pan)map.dragging.enable()};tag.onlostpointercapture=restore;tag.setPointerCapture(e.pointerId);const x=e.clientX,y=e.clientY;let dragged=false;
+    tag.onpointermove=m=>{const dx=m.clientX-x,dy=m.clientY-y;if(Math.hypot(dx,dy)>3)dragged=true;if(dragged){const point=[offset[0]+dx,offset[1]+dy];labelOffsets.set(key,point);tag.style.translate=point.join('px ')+'px';stationLeader(marker,el,tag)}};
+    tag.onpointerup=up=>{restore();up.stopPropagation();tag.onpointermove=null;tag.onpointerup=null;if(dragged){tag.dataset.dragged='1';registerHit(marker)}else{tag.dataset.activated='1';marker.fire('click',{originalEvent:up,latlng:marker.getLatLng()})}};
+    tag.onpointercancel=()=>{restore();tag.onpointermove=null;tag.onpointerup=null}
    };}}}
  stationPane.addEventListener('click',e=>{const marker=hitMarkers.get(e.target.closest('.leaflet-marker-icon'));if(marker){e.stopPropagation();const tag=e.target.closest('.clima-station-label');if(tag?.dataset.dragged||tag?.dataset.activated){delete tag.dataset.dragged;delete tag.dataset.activated;return}marker.fire('click',{originalEvent:e,latlng:marker.getLatLng()})}},true);
  const floats=L.layerGroup(),markers=new Map();let tracks=[],trackStart=0,lastBase='wind';
@@ -124,30 +165,17 @@ THE SOFTWARE.
    const a=m.getLatLng();if(smooth&&(a.lat!==target[0]||a.lng!==target[1]))tracks.push([m,a,target]);else m.setLatLng(target);
    const temp=bundle.argoReadings?.[file]?.[1],tint=stationTint('temp',temp,true);
    const label=stationLabels.has('ARGO')?(Number.isFinite(temp)?format(temp,1)+' °C':'s/d'):'';
-   if(m.tint!==tint||m.label!==label){const icon=glassPoint(12,tint);m.setIcon(label?tagIcon(icon,label,NaN,tint):icon);registerHit(m);m.tint=tint;m.label=label}
-   if(m.profileFile===file)continue;
+   if(m.tint!==tint||m.label!==label){const icon=glassPoint(6,tint);icon.options.html='<i style="width:6px;height:6px;background:'+tint+';border:1px solid white;border-radius:50%"></i>'+(label?'<span class="clima-station-label" style="position:absolute;bottom:21px;left:50%;transform:translateX(-50%);touch-action:none;white-space:nowrap;border-radius:5px;background:'+tint+';color:#18232a;padding:1px 4px;font:bold 10px/14px Arial">'+label+'<i style="position:absolute;top:100%;left:50%;margin-left:-3px;border:3px solid transparent;border-top-color:'+tint+'"></i></span>':'');m.setIcon(icon);registerHit(m);m.tint=tint;m.label=label}
+   if(m.profileFile===file){if(stationKey==='argo:'+wmo)refreshStation=m.stationClick;continue}
    m.profileFile=file;
    const obs=bundle.argoReadings?.[file];
    const values=obs?'Lectura válida más somera · '+format(obs[0],1)+' dbar<br>Temperatura: '+format(obs[1],2)+' °C · Salinidad: '+format(obs[2],3)+' PSU':'Sin lectura de contraste validada';
    const units={DOXY:['Oxígeno','µmol/kg'],CHLA:['Clorofila','mg/m³'],NITRATE:['Nitrato','µmol/kg'],PH_IN_SITU_TOTAL:['pH','']};
    const extra=Object.entries(bundle.argoBGC?.[file]||{}).map(([key,[depth,value]])=>'<br>'+units[key][0]+' '+format(value,3)+' '+units[key][1]+' a '+format(depth,1)+' dbar').join('');
    const html='Argo '+wmo+' · '+agency+'<br>'+day.slice(6)+'-'+day.slice(4,6)+'-'+day.slice(0,4)+' · posición reportada '+format(lat,3)+', '+format(lon,3)+'<br>Movimiento interpolado entre perfiles. <br>'+values+extra+'<br><a target="_blank" rel="noopener" href="https://data-argo.ifremer.fr/dac/'+encodeURI(file)+'">Perfil vertical GDAC</a>';
-   m.bindPopup(html,{className:"clima-popup"});if(!m.stationClick){m.stationClick=()=>{const box=detailBox();box.innerHTML=m.getPopup().getContent();
-    const rows=(bundle.argo||[]).filter(r=>r[0].split('/')[1]===wmo&&Number.isFinite(bundle.argoReadings?.[r[0]]?.[1])).map(r=>[dayTime(r[1]),bundle.argoReadings[r[0]][1]]).sort((a,b)=>a[0]-b[0]);
-    if(rows.length){const caption=document.createElement('small');caption.textContent='Temperatura registrada · °C · '+rows.length+' perfiles';box.append(caption);
-     const chart=document.createElement('canvas');chart.width=420;chart.height=85;chart.style.cssText='width:100%;height:auto;display:block';chart.title='Gira la rueda para recorrer el historial';chart.addEventListener('wheel',wheelTime,{passive:false});box.append(chart);
-     const ctx=chart.getContext('2d'),ys=rows.map(r=>r[1]),lo=Math.min(...ys),hi=Math.max(...ys),avg=ys.reduce((a,b)=>a+b,0)/ys.length,y=v=>67-58*(v-lo)/(hi-lo||1);ctx.fillStyle=getComputedStyle(box).color;ctx.fillText(format(hi),1,10);ctx.fillText(format(lo),1,67);ctx.strokeStyle='#8a999d';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(32,y(avg));ctx.lineTo(417,y(avg));ctx.stroke();ctx.fillStyle='#259eaf';for(const [t,v] of rows){const x=32+385*(t-rows[0][0])/Math.max(1,rows.at(-1)[0]-rows[0][0]);ctx.beginPath();ctx.arc(x,y(v),2.4,0,Math.PI*2);ctx.fill()}}
-    };m.on("click",m.stationClick)}m.bindTooltip("Argo "+wmo+" · "+(obs?format(obs[1],2)+" °C":"Sin lectura validada"));
-   if(m.compareProfile)m.off('popupopen',m.compareProfile);
-   m.compareProfile=async()=>{
-    const when=day.slice(0,4)+'-'+day.slice(4,6)+'-'+day.slice(6);
-    const values=await Promise.all(['temp','salt'].map(async key=>{
-     const f=await average(layers[key].key,[when]);if(!f)return;
-     const v=sample({id:key,layer:layers[key],field:f},lon,lat);
-     if(v)return layers[key].title+' '+format(shownSpeed('',v[2],layers[key].unit)[0],2)+' '+shownSpeed('',v[2],layers[key].unit)[1];
-    }));
-    if(m.isPopupOpen()&&m.getPopup().getContent()===html)m.setPopupContent(html+'<br>Modelo superficial del día: '+(values.filter(Boolean).join(' · ')||'sin cobertura'));
-   };m.on('popupopen',m.compareProfile);
+   m.off('click',m.stationClick);m.stationClick=(event)=>{refreshStation=m.stationClick;stationKey='argo:'+wmo;const box=detailBox(Boolean(event));box.innerHTML=html;const series={};
+    for(const [f,stamp] of bundle.argo||[]){if(f.split('/')[1]!==wmo)continue;const r=bundle.argoReadings?.[f],vals={'Temperatura · °C':r?.[1],'Salinidad · PSU':r?.[2]};for(const [k,p] of Object.entries(bundle.argoBGC?.[f]||{}))vals[units[k][0]+' · '+units[k][1]]=p[1];for(const [k,v] of Object.entries(vals))if(Number.isFinite(v))(series[k]??=[]).push([dayTime(stamp),v])}
+    stationChart(box,series);};m.on('click',m.stationClick);if(stationKey==='argo:'+wmo)refreshStation=m.stationClick;
 
   }
   floats.addTo(map);markers.forEach(registerHit);
@@ -266,14 +294,12 @@ THE SOFTWARE.
    const labels={DailyMaximum:'Máxima diaria del aire',WindDirection:'Viento desde',WindSpeed:'Viento',GustSpeed:'Ráfaga',Temperature:'Temperatura del aire',RH:'Humedad relativa',Rain:'Precipitación',Pressure:'Presión',DewPoint:'Punto de rocío',SolarRadiation:'Radiación solar',PAR:'Radiación PAR'};
    for(const [key,[time,value,unit]] of Object.entries(values)){
     const d=new Date(time).toISOString(),line=document.createElement('div');
-    line.textContent=(labels[key]||key)+' · '+format(shownSpeed(key,value,unit)[0],2)+' '+shownSpeed(key,value,unit)[1]+' · '+d.slice(8,10)+'-'+d.slice(5,7)+'-'+d.slice(0,4)+(key==='DailyMaximum'?'':' '+d.slice(11,16)+' UTC');card.append(line)
+    line.textContent=(labels[key]||key)+' · '+format(shownSpeed(key,value,unit)[0],2)+' '+shownSpeed(key,value,unit)[1]+(end-time>=86400000?' · lectura anterior':'');line.title=d;card.append(line)
    }
    if(!Object.keys(values).length)card.append(document.createElement('br'),'Sin lectura archivada para esta fecha');
-   marker.bindTooltip(site.name+' · '+(speed?Math.round(speed[1]*3.6)+' km/h · '+new Date(speed[0]).toLocaleDateString('es-CL',{timeZone:'UTC'})+(fresh?'':' · última lectura anterior'):alternative?(alternative===values.DailyMaximum?'Máxima diaria · ':'')+format(alternative[1],1)+' '+alternative[2]+' · '+new Date(alternative[0]).toLocaleDateString('es-CL',{timeZone:'UTC'}):'Sin lectura registrada a esta fecha'));
-   marker.on('click',()=>{let panel=q('[data-estacion]');if(!panel){panel=document.createElement('section');panel.dataset.estacion='';d.querySelector('.clima-body').append(panel)}panel.replaceChildren(card);
-    const choose=document.createElement('select');choose.ariaLabel='Serie histórica de la estación';for(const key of Object.keys(values))choose.add(new Option(labels[key]||key,key));panel.append(choose);
-    const chart=document.createElement('canvas');chart.width=310;chart.height=70;panel.append(chart);
-    const plot=()=>{const rows=site.days.map(day=>day[choose.value]).filter(r=>r&&r[0]<=end).map(([t,v,u])=>[t,...shownSpeed(choose.value,v,u)]);const ctx=chart.getContext('2d');ctx.clearRect(0,0,310,70);if(!rows.length)return;const ys=rows.map(r=>r[1]),min=Math.min(...ys),max=Math.max(...ys);ctx.strokeStyle='#32a8bd';ctx.beginPath();rows.forEach(([x,y],i)=>{const px=5+300*(x-rows[0][0])/Math.max(1,rows.at(-1)[0]-rows[0][0]),py=49-45*(y-min)/Math.max(.001,max-min);if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py)});ctx.stroke();ctx.fillStyle=getComputedStyle(d).color;ctx.fillText(new Date(rows[0][0]).toLocaleDateString('es-CL')+' — '+new Date(rows.at(-1)[0]).toLocaleDateString('es-CL')+' · '+format(min,1)+'–'+format(max,1)+' '+rows[0][2],5,65)};choose.onchange=plot;plot();context.show('clima');panel.scrollIntoView({block:'nearest'})})
+   const key=source+':'+site.name,show=(event)=>{refreshStation=show;stationKey=key;const panel=detailBox(Boolean(event));panel.replaceChildren(card);const series={};for(const day of site.days)for(const [k,[t,v,u]] of Object.entries(day)){const [value,unit]=shownSpeed(k,v,u);(series[(labels[k]||k)+' · '+unit]??=[]).push([t,value])}stationChart(panel,series)};
+   marker.on('click',show);if(stationKey===key)refreshStation=show;
+
   }
  }
  function detailKey(l,stamps){return l.native&&stamps.every(t=>t>=l.native.start&&t<=l.native.end)?l.native.key:l.detail}
@@ -365,33 +391,55 @@ THE SOFTWARE.
  function applyColor(){const st=style();st.colors[editing]=q('[data-color]').value;st.alpha[editing]=+q('[data-opacity]').value;q('[data-alpha]').value=st.alpha[editing]+' %';legend();cancelAnimationFrame(recolorFrame);recolorFrame=requestAnimationFrame(()=>{if(current&&!pane.hidden){previous=null;current.texture=texture(current,true);paint(1)}})}
  q('[data-blend]').onchange=e=>{style().blend=e.target.value;colorPane.style.mixBlendMode=style().blend};
  q('[data-color]').oninput=applyColor;q('[data-opacity]').oninput=applyColor;
+ const yearNote=document.createElement('small');
+ q('[data-chart]').after(yearNote);
+ if(window.climaLocalV39){
+  const script=document.createElement('script');
+  script.src='datos-mapa/historico/comparacion.js';
+  script.onload=()=>{if(timeline()?.length)chart()};
+  script.onerror=()=>{yearNote.textContent='Comparación anual no disponible en la carpeta local.'};
+  document.head.append(script);
+ }
  function chart(c=q('[data-chart]'),line=timeline(),indexAt=index,chartMode=mode,marks=q('.months')){
+  if(zoom>1){const count=Math.max(3,Math.ceil(line.length/zoom)),start=Math.max(0,Math.min(line.length-count,indexAt-Math.floor(count/2)));line=line.slice(start,start+count);indexAt-=start}
   const rect=c.getBoundingClientRect(),w=rect.width,h=rect.height;
   if(!w||!h)return;
   const ratio=window.devicePixelRatio||1,width=Math.round(w*ratio),height=Math.round(h*ratio);
   if(c.width!==width)c.width=width;if(c.height!==height)c.height=height;
   const l=layer(),ctx=c.getContext('2d');ctx.setTransform(width/w,0,0,height/h,0,0);
   c.title=l.referenceTitle;c.setAttribute('aria-label',l.title+' · '+l.referenceTitle);ctx.clearRect(0,0,w,h);
-  const values=line.flatMap(t=>[t.value,t.ref]).filter(Number.isFinite);if(!values.length)return;
+  const series=c===q('[data-chart]')&&window.comparacionRegionalV39?.[id];
+  const prior=line.map(row=>{
+   if(!series)return null;
+   const stamps=[...new Set(row.stamps.map(stamp=>(Number(stamp.slice(0,4))-1)+stamp.slice(4)))];
+   const samples=stamps.map(stamp=>series[stamp]);
+   return samples.length&&samples.every(Number.isFinite)?samples.reduce((a,b)=>a+b,0)/samples.length:null
+  });
+  if(c===q('[data-chart]')&&window.comparacionRegionalV39){
+   const value=prior[indexAt];
+   yearNote.textContent='Año anterior · '+(Number.isFinite(value)?format(value,2)+' '+l.unit:'sin lectura comparable');
+   yearNote.style.borderLeft='3px solid #bc71ad';yearNote.style.paddingLeft='5px';
+  }
+  const values=line.flatMap((t,i)=>[t.value,t.ref,prior[i]]).filter(Number.isFinite);if(!values.length){ctx.fillStyle=getComputedStyle(c).color;ctx.fillText('Sin lecturas en este período',34,h/2);const cx=34+indexAt*(w-46)/Math.max(1,line.length-1);ctx.strokeStyle='#be824c';ctx.beginPath();ctx.moveTo(cx,2);ctx.lineTo(cx,h-12);ctx.stroke();return;}
   const lo=Math.min(...values),hi=Math.max(...values),x=i=>34+i*(w-46)/Math.max(1,line.length-1),y=v=>8+(hi-v)/(hi-lo||1)*(h-26);
-  ctx.font='10px Arial';ctx.fillStyle=getComputedStyle(c).color;ctx.fillText(format(hi),1,13);ctx.fillText(format(lo),1,h-13);
+  ctx.font='10px Arial';ctx.fillStyle=getComputedStyle(c).color;ctx.fillText(format(hi),1,13);ctx.fillText(format(lo),1,h-13);if(h>=65&&hi>lo){for(const f of (h>=108?[.25,.5,.75]:[.5])){const n=lo+(hi-lo)*f;ctx.fillText(format(n,2),1,y(n)+3)}}
   let refs=line.map(row=>row.ref);
   if(['temp','salt','mixed'].includes(id)&&l.referenceTitle?.includes('mensual')&&line.length>12){
    const monthly=new Map();for(const row of line){const date=row.stamps[0].slice(0,7);if(Number.isFinite(row.ref)&&!monthly.has(date))monthly.set(date,row.ref)}
    const anchors=[...monthly].map(([m,v])=>[Date.parse(m+'-15T12:00Z'),v]).sort((a,b)=>a[0]-b[0]);
    refs=line.map((row,i)=>{if(!Number.isFinite(row.ref))return null;const t=Date.parse(row.stamps[0].slice(0,10)+'T12:00Z'),n=anchors.findIndex(a=>a[0]>=t);if(n<1)return row.ref;const [a,b]=anchors.slice(n-1,n+1);return b[0]-a[0]<32*86400000?a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]):row.ref})
   }
-  for(const key of ['value','ref']){
+  for(const key of ['value','ref','prior']){
    let points=[];
    function drawRun(){
     if(!points.length)return;
     const path=new Path2D();path.moveTo(...points[0]);
     for(let i=1;i<points.length;i++){const [ax,ay]=points[i-1],[bx,by]=points[i],mid=(ax+bx)/2;path.bezierCurveTo(mid,ay,mid,by,bx,by)}
-    ctx.setLineDash(key==='ref'?[3,4]:[]);ctx.strokeStyle=key==='ref'?'#899599':'#219eb0';ctx.stroke(path);
+    ctx.setLineDash(key==='ref'?[3,4]:[]);ctx.strokeStyle=key==='prior'?'#bc71ad':key==='ref'?'#899599':'#219eb0';ctx.stroke(path);if(points.length===1){ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(points[0][0]-1,points[0][1]-1,2,2)}
     if(key==='value'){path.lineTo(points.at(-1)[0],h-13);path.lineTo(points[0][0],h-13);path.closePath();const fade=ctx.createLinearGradient(0,7,0,h-13);fade.addColorStop(0,'#219eb04d');fade.addColorStop(1,'#219eb000');ctx.fillStyle=fade;ctx.fill(path)}
     points=[];
    }
-   line.forEach((t,i)=>{const v=key==='ref'?refs[i]:t.value;if(Number.isFinite(v))points.push([x(i),y(v)]);else drawRun()});drawRun()
+   line.forEach((t,i)=>{const v=key==='prior'?prior[i]:key==='ref'?refs[i]:t.value;if(Number.isFinite(v))points.push([x(i),y(v)]);else drawRun()});drawRun()
   }
   ctx.setLineDash([]);ctx.strokeStyle='#be824c';ctx.beginPath();ctx.moveTo(x(indexAt),2);ctx.lineTo(x(indexAt),h-12);ctx.stroke();
   if(line[indexAt].value!=null){ctx.fillStyle='#219eb0';ctx.beginPath();ctx.arc(x(indexAt),y(line[indexAt].value),3,0,Math.PI*2);ctx.fill()}
@@ -432,7 +480,7 @@ THE SOFTWARE.
   const sets=activeSets(),ticket=++revision,t=linkedRow||timeline()[index],l=layer();slider.value=index;
   const stamp=(period==='Semana'?'Semana del ':'')+(period==='Mes'?t.stamps[0]:t.key).replace(/^(\d{4})-(\d{2})-(\d{2})/,'$3-$2-$1').replace('T',' ')+(period.endsWith(' h')?':00 UTC':'');
   q('.clima-readout output').textContent=stamp+(l.key==='air'&&mode==='Actual'&&t.stamps.at(-1).slice(0,10)>sets.air.analysisEnd?' · Pronóstico':'');slider.setAttribute('aria-valuetext',stamp);q('[data-caption]').textContent=l.title+' · '+(t.value==null?'Sin datos':format(shownSpeed('',t.value,l.unit)[0],2)+' '+shownSpeed('',t.value,l.unit)[1]);chart();
-  if(pane.hidden)return;showFloats(t.stamps.at(-1),smooth);drawMet(t.stamps.at(-1));drawRivers(t.stamps.at(-1));
+  magnify.hidden=true;if(pane.hidden)return;refreshStation=null;showFloats(t.stamps.at(-1),smooth);drawMet(t.stamps.at(-1));drawRivers(t.stamps.at(-1));if(refreshStation)refreshStation();else if(stationKey&&q('[data-estacion]'))q('[data-estacion]').textContent='Sin lectura disponible para la selección';
   const images=id==='chl'&&period==='Imágenes',frames=images&&mosaic?timeline().slice(Math.max(0,index-9),index+1).map(row=>row.key):t.stamps;
   const bioDates=[...new Set(t.stamps.map(stamp=>stamp.slice(0,10)))];
   const detailName=images?null:detailKey(l,t.stamps);
@@ -827,7 +875,9 @@ THE SOFTWARE.
  const pressureToggle=q('.isobars');pressureToggle.onclick=()=>{showPressure=!showPressure;pressureToggle.setAttribute('aria-pressed',String(showPressure));contours(fraction)};
  // El rumbo indica hacia dónde se desplaza el agua en el instante seleccionado.
  map.on('click',e=>{
-  if(pane.hidden||!current||!marine()||current.id!==id||!isSea(e.latlng.lng,e.latlng.lat))return;
+  if(pane.hidden||!current||current.id!==id)return;
+  if(!marine()){const v=sample(current,e.latlng.lng,e.latlng.lat);L.popup({className:'clima-popup'}).setLatLng(e.latlng).setContent(layer().title+' · '+(v?format(v[2],2)+' '+layer().unit:'Sin cobertura')).openOn(map);return}
+  if(!isSea(e.latlng.lng,e.latlng.lat))return;
   const point=map.latLngToContainerPoint(e.latlng),col=Math.floor(point.x/4),row=Math.floor(point.y/4);
   if(col<0||col>=current.width||row<0)return;
   const k=row*current.width+col,u=current.velocity[k*2],v=current.velocity[k*2+1];
@@ -859,13 +909,19 @@ THE SOFTWARE.
  window.linkedClimateV39={stop:stopLinked,fanChart(canvas,caption,w,fanMode,scale){
   const day=w.to||w.end,span={day:'Día',week:'Semana',month:'Mes'}[scale];
   const views=layer().views,preferred=fanMode==='history'?'Histórico':'Actual';
-  for(const view of [preferred,preferred==='Actual'?'Histórico':'Actual']){
-   const line=views[view]?.[span]||[];
+  for(const view of [preferred]){
+   const periods=window.__FAN_V39.weeks(),starts=periods.map(p=>p.from||p.start).filter(Boolean).sort(),ends=periods.map(p=>p.to||p.end).filter(Boolean).sort();const line=(views[view]?.[span]||[]).filter(r=>r.stamps.at(-1)>=starts[0]&&r.stamps[0]<=ends.at(-1));
    const selected=line.findIndex(row=>row.stamps[0].slice(0,10)<=day&&row.stamps.at(-1).slice(0,10)>=day);
    if(selected<0)continue;
    chart(canvas,line,selected,view,null);
+   const ctx=canvas.getContext('2d'),rect=canvas.getBoundingClientRect(),samples=window.__FAN_V39.fanChartSamples(starts[0],ends.at(-1)).filter(r=>r.concentracion_maxima!=null&&Number.isFinite(Number(r.concentracion_maxima)));
+   const peak=samples.reduce((n,r)=>Math.max(n,Number(r.concentracion_maxima)),0),colors={rojo:'#cd3539',amarillo:'#d1a21c',verde:'#29934f'};
+   for(const r of samples){
+    const day=r.fecha_muestreo.slice(0,10),i=line.findIndex(row=>day>=row.stamps[0].slice(0,10)&&day<=row.stamps.at(-1).slice(0,10)),color=colors[String(r.color).trim().toLowerCase()];
+    if(i<0||!color)continue;ctx.fillStyle=color;ctx.beginPath();ctx.arc(34+i*(rect.width-46)/Math.max(1,line.length-1),rect.height-14-(rect.height-25)*Number(r.concentracion_maxima)/(peak||1),2,0,Math.PI*2);ctx.fill()
+   }
    const row=line[selected],date=s=>s.slice(0,10).split('-').reverse().join('-'),from=date(row.stamps[0]),to=date(row.stamps.at(-1));
-   caption.textContent=layer().title+' · '+(row.value==null?'Sin datos':format(shownSpeed('',row.value,layer().unit)[0],2)+' '+shownSpeed('',row.value,layer().unit)[1])+' · '+from+(from===to?'':' – '+to);
+   caption.textContent=layer().title+' · '+(row.value==null?'Sin datos':format(shownSpeed('',row.value,layer().unit)[0],2)+' '+shownSpeed('',row.value,layer().unit)[1])+' · '+from+(from===to?'':' – '+to)+(samples.length?' · Puntos FAN: 0–'+format(peak)+' cél/ml':'');
    return;
   }
   canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);caption.textContent=layer().title+' · Sin datos para este período';
