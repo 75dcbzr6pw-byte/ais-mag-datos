@@ -47,7 +47,7 @@ THE SOFTWARE.
   if(x<0||x>=coast.width||y<0||y>=coast.height)return false;
   const bit=y*coast.width+x;return !(seaBits[bit>>3]&(1<<(bit&7)))}
  let id='wind',mode='Histórico',period='Día',index=0,anchor=sessionStorage.getItem('clima-fecha')||new Date().toISOString().slice(0,13),revision=0,playing=false,timer,scrubTimer,run=0,anim=0;
- if(bundle.publicView||bundle.actualSets){mode='Actual';period='6 h'}
+ if(bundle.publicView||bundle.actualSets||layers.wind.views.Actual){mode='Actual';period='6 h'}
  let current=null,previous=null,started=0,fraction=1,moving=true,showPressure=true,editing=null;
  let lons=[],lats=[],particles=[],lastFrame=0,lastPaint=0;
  let hold=4200,duration=hold;const speed=document.createElement("select");speed.setAttribute("aria-label","Velocidad de reproducción");for(const n of [1,2,3,5])speed.add(new Option(n+"×",n));q(".clima-transport").append(speed);speed.onchange=()=>{hold=duration=4200/Number(speed.value)};const settings={},cache=new Map();
@@ -115,7 +115,7 @@ THE SOFTWARE.
  // Own station activation before other module handlers on the map container.
  const hitMarkers=new WeakMap(),labelOffsets=new Map();
  function stationLeader(marker,el,tag){
-  if(!/^(SOTRACS|REDMET|DMC|TSM)/i.test(marker.options.title))return;
+  if(!/^(SOTRACS|REDMET|DMC|TSM|TEMP)/i.test(marker.options.title))return;
   const ns='http://www.w3.org/2000/svg';
   let svg=el.querySelector('.station-leader');
   if(!svg){
@@ -130,7 +130,7 @@ THE SOFTWARE.
   line.setAttribute('x2',Math.min(label.right,Math.max(label.left,box.left+x))-box.left);
   line.setAttribute('y2',Math.min(label.bottom,Math.max(label.top,box.top+y))-box.top);
  }
- function registerHit(marker){const el=marker.getElement();if(el){el.style.pointerEvents='auto';hitMarkers.set(el,marker);const tag=el.querySelector('.clima-station-label');if(tag){const key=marker.options.title,offset=labelOffsets.get(key)||(/^(DMC|TSM)/i.test(key)?[33,-16]:[0,0]);tag.style.translate=offset.join('px ')+'px';stationLeader(marker,el,tag);
+ function registerHit(marker){const el=marker.getElement();if(el){el.style.pointerEvents='auto';hitMarkers.set(el,marker);const tag=el.querySelector('.clima-station-label');if(tag){const key=marker.options.title,offset=labelOffsets.get(key)||(/^TEMP/i.test(key)?[-85,16]:/^(DMC|TSM|TEMP)/i.test(key)?[33,-16]:[0,0]);tag.style.translate=offset.join('px ')+'px';stationLeader(marker,el,tag);
    tag.onpointerdown=e=>{delete tag.dataset.dragged;delete tag.dataset.activated;if(e.button!==0)return;e.preventDefault();e.stopPropagation();const pan=map.dragging.enabled();if(pan)map.dragging.disable();const restore=()=>{if(pan)map.dragging.enable()};tag.onlostpointercapture=restore;tag.setPointerCapture(e.pointerId);const x=e.clientX,y=e.clientY;let dragged=false;
     tag.onpointermove=m=>{const dx=m.clientX-x,dy=m.clientY-y;if(Math.hypot(dx,dy)>3)dragged=true;if(dragged){const point=[offset[0]+dx,offset[1]+dy];labelOffsets.set(key,point);tag.style.translate=point.join('px ')+'px';stationLeader(marker,el,tag)}};
     tag.onpointerup=up=>{restore();up.stopPropagation();tag.onpointermove=null;tag.onpointerup=null;if(dragged){tag.dataset.dragged='1';registerHit(marker)}else{tag.dataset.activated='1';marker.fire('click',{originalEvent:up,latlng:marker.getLatLng()})}};
@@ -268,32 +268,49 @@ THE SOFTWARE.
  }
  const metGroup=L.layerGroup();
  let metOn=false;
+  const shoaSites=[{"name": "Ancud", "code": "ANCU", "lat": -41.87, "lon": -73.828, "source": "TSM", "days": []}, {"name": "Antofagasta", "code": "ANTO", "lat": -23.645, "lon": -70.4, "source": "TSM", "days": []}, {"name": "Arica", "code": "ARIC", "lat": -18.48, "lon": -70.312, "source": "TSM", "days": []}, {"name": "Arica2", "code": "ARI2", "lat": -18.48, "lon": -70.312, "source": "TSM", "days": []}, {"name": "Bahía Mansa", "code": "BMSA", "lat": -40.581, "lon": -73.74, "source": "TSM", "days": []}, {"name": "Caldera", "code": "CALD", "lat": -27.059, "lon": -70.84, "source": "TSM", "days": []}, {"name": "Coliumo", "code": "COLI", "lat": -36.527, "lon": -72.949, "source": "TSM", "days": []}, {"name": "Castro", "code": "CSTR", "lat": -42.488, "lon": -73.74, "source": "TSM", "days": []}, {"name": "Puerto Chacabuco", "code": "PCHA", "lat": -45.46, "lon": -72.817, "source": "TSM", "days": []}, {"name": "Chañaral", "code": "CHNR", "lat": -26.352, "lon": -70.62, "source": "TSM", "days": []}, {"name": "Coquimbo", "code": "COQU", "lat": -29.955, "lon": -71.323, "source": "TSM", "days": []}, {"name": "Punta de Choros", "code": "CHOR", "lat": -29.229, "lon": -71.455, "source": "TSM", "days": []}, {"name": "Corral", "code": "CORR", "lat": -39.876, "lon": -73.433, "source": "TSM", "days": []}, {"name": "Coronel", "code": "CRNL", "lat": -37.02, "lon": -73.169, "source": "TSM", "days": []}, {"name": "Constitución", "code": "CONST", "lat": -35.353, "lon": -72.466, "source": "TSM", "days": []}, {"name": "Puerto Edén", "code": "PEDN", "lat": -49.124, "lon": -74.399, "source": "TSM", "days": []}, {"name": "Iquique", "code": "IQUI", "lat": -20.221, "lon": -70.137, "source": "TSM", "days": []}, {"name": "Juan Fernández", "code": "JUAN", "lat": -33.651, "lon": -78.838, "source": "TSM", "days": []}, {"name": "Lebu", "code": "LEBU", "lat": -37.579, "lon": -73.652, "source": "TSM", "days": []}, {"name": "Mejillones", "code": "MEJI", "lat": -23.08, "lon": -70.444, "source": "TSM", "days": []}, {"name": "Melinka", "code": "PMEL", "lat": -43.898, "lon": -73.74, "source": "TSM", "days": []}, {"name": "Nehuentué", "code": "NTUE", "lat": -38.754, "lon": -73.389, "source": "TSM", "days": []}, {"name": "Caleta Meteoro", "code": "CMET", "lat": -52.962, "lon": -74.092, "source": "TSM", "days": []}, {"name": "Caleta Paposo", "code": "PAPO", "lat": -25.006, "lon": -70.488, "source": "TSM", "days": []}, {"name": "Punta Arenas", "code": "PTAR", "lat": -53.12, "lon": -70.884, "source": "TSM", "days": []}, {"name": "Isla de Pascua", "code": "EAST", "lat": -27.137, "lon": -109.424, "source": "TSM", "days": []}, {"name": "Patache", "code": "PATA", "lat": -20.797, "lon": -70.181, "source": "TSM", "days": []}, {"name": "Pichidangui", "code": "PICH", "lat": -32.138, "lon": -71.543, "source": "TSM", "days": []}, {"name": "Pisagua", "code": "PISA", "lat": -19.601, "lon": -70.225, "source": "TSM", "days": []}, {"name": "Puerto Montt", "code": "PMON", "lat": -41.476, "lon": -72.949, "source": "TSM", "days": []}, {"name": "Base Naval Capitán Arturo Prat", "code": "PRAT", "lat": -62.472, "lon": -59.678, "source": "TSM", "days": []}, {"name": "Puerto Aldea", "code": "PTAL", "lat": -30.297, "lon": -71.587, "source": "TSM", "days": []}, {"name": "Queule", "code": "QUEL", "lat": -39.402, "lon": -73.213, "source": "TSM", "days": []}, {"name": "Isla Quiriquina", "code": "QUIR", "lat": -36.633, "lon": -73.037, "source": "TSM", "days": []}, {"name": "Quintero", "code": "QTRO", "lat": -32.769, "lon": -71.543, "source": "TSM", "days": []}, {"name": "Isla San Félix", "code": "SANF", "lat": -26.274, "lon": -80.112, "source": "TSM", "days": []}, {"name": "San Antonio", "code": "SANO", "lat": -33.578, "lon": -71.631, "source": "TSM", "days": []}, {"name": "Taltal", "code": "TALT", "lat": -25.404, "lon": -70.488, "source": "TSM", "days": []}, {"name": "Talcahuano", "code": "TALC", "lat": -36.704, "lon": -73.125, "source": "TSM", "days": []}, {"name": "Tocopilla", "code": "TOCO", "lat": -22.106, "lon": -70.225, "source": "TSM", "days": []}, {"name": "Valparaíso", "code": "VALP", "lat": -33.027, "lon": -71.631, "source": "TSM", "days": []}, {"name": "Puerto Williams", "code": "PWIL", "lat": -54.927, "lon": -67.588, "source": "TSM", "days": []}, {"name": "Bahía Gregorio", "code": "GREG", "lat": -52.643, "lon": -70.225, "source": "TSM", "days": []}, {"name": "Base General Bernardo O’Higgins", "code": "OHIG", "lat": -63.313, "lon": -57.92, "source": "TSM", "days": []}, {"name": "Huasco", "code": "huas", "lat": -28.459, "lon": -71.235, "source": "TSM", "days": []}, {"name": "Villarrica", "code": "VILL", "lat": -39.266, "lon": -71.982, "source": "TSM", "days": []}, {"name": "Boyeruca", "code": "BOYE", "lat": -34.669, "lon": -72.07, "source": "TSM", "days": []}, {"name": "Isla Wollaston", "code": "WLTN", "lat": -55.578, "lon": -67.368, "source": "TSM", "days": []}, {"name": "Puerto Natales", "code": "PNAT", "lat": -51.727, "lon": -72.51, "source": "TSM", "days": []}, {"name": "Puerto Aguirre", "code": "pagi", "lat": -45.151, "lon": -73.521, "source": "TSM", "days": []}];
+ let shoaInput,shoaCache=[];
+ function shoaStations(){
+  if(bundle.shoa===shoaInput)return shoaCache;
+  shoaInput=bundle.shoa;
+  shoaCache=[];
+  for(const source of ['TSM','TEMP']){
+   const sites=new Map(shoaSites.map(site=>[site.code.toUpperCase(),{...site,source,days:[]}]));
+   const sensors={TA:['Temperature','°C'],TW:['SeaTemperature','°C'],BP:['Pressure','hPa'],RH:['RH','%']};
+   for(const row of shoaInput?.[source]||[]){
+    const site=sites.get(String(row[0]).toUpperCase());
+    const sensor=source==='TSM'?sensors.TW:sensors[row[1]];
+    const time=Date.parse(String(row.at(-2)).replace(' ','T')+'Z'),raw=row.at(-1);
+    if(site&&sensor&&Number.isFinite(time)&&Number.isFinite(raw))site.days.push({[sensor[0]]:[time,source==='TSM'?raw:raw/1000,sensor[1]]});
+   }
+   shoaCache.push(...sites.values());
+  }
+  return shoaCache;
+ }
  function drawMet(stamp){
   metGroup.clearLayers();
   if(!metOn){metGroup.remove();return}
   metGroup.addTo(map);
   const end=Date.parse(stamp.length===10?stamp+'T23:59:59Z':stamp.slice(0,13)+':00Z');
-  const shoaSites=[{"name": "Ancud", "code": "ANCU", "lat": -41.87, "lon": -73.828, "source": "TSM", "days": []}, {"name": "Antofagasta", "code": "ANTO", "lat": -23.645, "lon": -70.4, "source": "TSM", "days": []}, {"name": "Arica", "code": "ARIC", "lat": -18.48, "lon": -70.312, "source": "TSM", "days": []}, {"name": "Arica2", "code": "ARI2", "lat": -18.48, "lon": -70.312, "source": "TSM", "days": []}, {"name": "Bahía Mansa", "code": "BMSA", "lat": -40.581, "lon": -73.74, "source": "TSM", "days": []}, {"name": "Caldera", "code": "CALD", "lat": -27.059, "lon": -70.84, "source": "TSM", "days": []}, {"name": "Coliumo", "code": "COLI", "lat": -36.527, "lon": -72.949, "source": "TSM", "days": []}, {"name": "Castro", "code": "CSTR", "lat": -42.488, "lon": -73.74, "source": "TSM", "days": []}, {"name": "Puerto Chacabuco", "code": "PCHA", "lat": -45.46, "lon": -72.817, "source": "TSM", "days": []}, {"name": "Chañaral", "code": "CHNR", "lat": -26.352, "lon": -70.62, "source": "TSM", "days": []}, {"name": "Coquimbo", "code": "COQU", "lat": -29.955, "lon": -71.323, "source": "TSM", "days": []}, {"name": "Punta de Choros", "code": "CHOR", "lat": -29.229, "lon": -71.455, "source": "TSM", "days": []}, {"name": "Corral", "code": "CORR", "lat": -39.876, "lon": -73.433, "source": "TSM", "days": []}, {"name": "Coronel", "code": "CRNL", "lat": -37.02, "lon": -73.169, "source": "TSM", "days": []}, {"name": "Constitución", "code": "CONST", "lat": -35.353, "lon": -72.466, "source": "TSM", "days": []}, {"name": "Puerto Edén", "code": "PEDN", "lat": -49.124, "lon": -74.399, "source": "TSM", "days": []}, {"name": "Iquique", "code": "IQUI", "lat": -20.221, "lon": -70.137, "source": "TSM", "days": []}, {"name": "Juan Fernández", "code": "JUAN", "lat": -33.651, "lon": -78.838, "source": "TSM", "days": []}, {"name": "Lebu", "code": "LEBU", "lat": -37.579, "lon": -73.652, "source": "TSM", "days": []}, {"name": "Mejillones", "code": "MEJI", "lat": -23.08, "lon": -70.444, "source": "TSM", "days": []}, {"name": "Melinka", "code": "PMEL", "lat": -43.898, "lon": -73.74, "source": "TSM", "days": []}, {"name": "Nehuentué", "code": "NTUE", "lat": -38.754, "lon": -73.389, "source": "TSM", "days": []}, {"name": "Caleta Meteoro", "code": "CMET", "lat": -52.962, "lon": -74.092, "source": "TSM", "days": []}, {"name": "Caleta Paposo", "code": "PAPO", "lat": -25.006, "lon": -70.488, "source": "TSM", "days": []}, {"name": "Punta Arenas", "code": "PTAR", "lat": -53.12, "lon": -70.884, "source": "TSM", "days": []}, {"name": "Isla de Pascua", "code": "EAST", "lat": -27.137, "lon": -109.424, "source": "TSM", "days": []}, {"name": "Patache", "code": "PATA", "lat": -20.797, "lon": -70.181, "source": "TSM", "days": []}, {"name": "Pichidangui", "code": "PICH", "lat": -32.138, "lon": -71.543, "source": "TSM", "days": []}, {"name": "Pisagua", "code": "PISA", "lat": -19.601, "lon": -70.225, "source": "TSM", "days": []}, {"name": "Puerto Montt", "code": "PMON", "lat": -41.476, "lon": -72.949, "source": "TSM", "days": []}, {"name": "Base Naval Capitán Arturo Prat", "code": "PRAT", "lat": -62.472, "lon": -59.678, "source": "TSM", "days": []}, {"name": "Puerto Aldea", "code": "PTAL", "lat": -30.297, "lon": -71.587, "source": "TSM", "days": []}, {"name": "Queule", "code": "QUEL", "lat": -39.402, "lon": -73.213, "source": "TSM", "days": []}, {"name": "Isla Quiriquina", "code": "QUIR", "lat": -36.633, "lon": -73.037, "source": "TSM", "days": []}, {"name": "Quintero", "code": "QTRO", "lat": -32.769, "lon": -71.543, "source": "TSM", "days": []}, {"name": "Isla San Félix", "code": "SANF", "lat": -26.274, "lon": -80.112, "source": "TSM", "days": []}, {"name": "San Antonio", "code": "SANO", "lat": -33.578, "lon": -71.631, "source": "TSM", "days": []}, {"name": "Taltal", "code": "TALT", "lat": -25.404, "lon": -70.488, "source": "TSM", "days": []}, {"name": "Talcahuano", "code": "TALC", "lat": -36.704, "lon": -73.125, "source": "TSM", "days": []}, {"name": "Tocopilla", "code": "TOCO", "lat": -22.106, "lon": -70.225, "source": "TSM", "days": []}, {"name": "Valparaíso", "code": "VALP", "lat": -33.027, "lon": -71.631, "source": "TSM", "days": []}, {"name": "Puerto Williams", "code": "PWIL", "lat": -54.927, "lon": -67.588, "source": "TSM", "days": []}, {"name": "Bahía Gregorio", "code": "GREG", "lat": -52.643, "lon": -70.225, "source": "TSM", "days": []}, {"name": "Base General Bernardo O’Higgins", "code": "OHIG", "lat": -63.313, "lon": -57.92, "source": "TSM", "days": []}, {"name": "Huasco", "code": "huas", "lat": -28.459, "lon": -71.235, "source": "TSM", "days": []}, {"name": "Villarrica", "code": "VILL", "lat": -39.266, "lon": -71.982, "source": "TSM", "days": []}, {"name": "Boyeruca", "code": "BOYE", "lat": -34.669, "lon": -72.07, "source": "TSM", "days": []}, {"name": "Isla Wollaston", "code": "WLTN", "lat": -55.578, "lon": -67.368, "source": "TSM", "days": []}, {"name": "Puerto Natales", "code": "PNAT", "lat": -51.727, "lon": -72.51, "source": "TSM", "days": []}, {"name": "Puerto Aguirre", "code": "pagi", "lat": -45.151, "lon": -73.521, "source": "TSM", "days": []}];
-  const metSites=bundle.redmet||[];
-  for(const site of [...metSites,...shoaSites.filter(st=>!metSites.some(m=>m.source==="TSM" && (m.code===st.code || m.name===st.name)))]){
+  for(const site of [...(bundle.redmet||[]),...shoaStations()]){
    const values={};
    for(const day of site.days)for(const [key,reading] of Object.entries(day)){
     if(reading[0]<=end&&(!values[key]||reading[0]>values[key][0]))values[key]=reading;
    }
    const direction=values.WindDirection;
    const hasWind=direction&&end-direction[0]<86400000&&Number.isFinite(direction[1]);
-   const alternative=['SeaTemperature','Temperature','DailyMaximum','RH','Pressure','Rain'].map(key=>values[key]).find(Boolean);
+   const alternative=[site.source==='TEMP'?'Temperature':'SeaTemperature','Temperature','SeaTemperature','DailyMaximum','RH','Pressure','Rain'].map(key=>values[key]).find(Boolean);
    const speed=values.WindSpeed, fresh=speed&&end-speed[0]<86400000;
-   const source=site.source||'REDMET',enabled=stationLabels.has(source==='TSM'?'DMC':source);
-   if((source==='DMC'||source==='TSM')&&!enabled)continue;
+   const source=site.source||'REDMET',enabled=stationLabels.has(source);
+   if(['DMC','TSM','TEMP'].includes(source)&&!enabled)continue;
    const windKey=id.startsWith('wind')?id:'wind';
    const hasSpeed=Number.isFinite(speed?.[1]);
-   const tint=source==='TSM'?stationTint('temp',values.SeaTemperature?.[1]):stationTint(windKey,hasSpeed?speed[1]*3.6:null);
+   const tint=source==='TEMP'?stationTint('temp',values.Temperature?.[1]):source==='TSM'?stationTint('temp',values.SeaTemperature?.[1]):stationTint(windKey,hasSpeed?speed[1]*3.6:null);
    const icon=glassPoint(8,tint);
-   if(enabled)tagIcon(icon,hasSpeed?Math.round(speed[1]*3.6)+(fresh?'':'*'):alternative?format(alternative[1],1)+' '+alternative[2]:(source==='TSM'?site.code:'s/d'),hasSpeed&&hasWind?direction[1]+180:NaN,tint,source==='DMC'||source==='TSM');
+   if(enabled)tagIcon(icon,hasSpeed?Math.round(speed[1]*3.6)+(fresh?'':'*'):alternative?format(alternative[1],1)+' '+alternative[2]:(['TSM','TEMP'].includes(source)?site.code:'s/d'),hasSpeed&&hasWind?direction[1]+180:NaN,tint,source==='DMC');
    const marker=L.marker([site.lat,site.lon],{icon,pane:'climaEstaciones',title:(site.source||'REDMET')+' · '+site.name}).addTo(metGroup);registerHit(marker);
    const card=document.createElement('div'),title=document.createElement('strong');title.textContent=(site.source||'REDMET')+' · '+site.name+(site.source==='DMC'?' · Hora del resumen UTC':'');card.append(title);
-   if(source==='TSM' && shoaSites.includes(site)){const note=document.createElement('div');note.textContent='Ubicaci\u00f3n aproximada del visor SHOA';card.append(note)}
+   if(['TSM','TEMP'].includes(source)){const note=document.createElement('div');note.textContent='Ubicaci\u00f3n aproximada del visor SHOA';card.append(note)}
    const labels={SeaTemperature:'Temperatura del mar',DailyMaximum:'Máxima diaria del aire',WindDirection:'Viento desde',WindSpeed:'Viento',GustSpeed:'Ráfaga',Temperature:'Temperatura del aire',RH:'Humedad relativa',Rain:'Precipitación',Pressure:'Presión',DewPoint:'Punto de rocío',SolarRadiation:'Radiación solar',PAR:'Radiación PAR'};
    for(const [key,[time,value,unit]] of Object.entries(values)){
     const d=new Date(time).toISOString(),line=document.createElement('div');
@@ -328,10 +345,11 @@ THE SOFTWARE.
   }
   if(checked.has('chl')){const b=document.createElement('button');button(b,mosaic?'10 imágenes':'Imagen a imagen','Alternar composición de clorofila',mosaic);b.onclick=()=>{mosaic=!mosaic;select('chl')};choices.append(b)}
   const riverButton=document.createElement('button');button(riverButton,'FLOW','Caudal de las desembocaduras',riverOn);fields.append(riverButton,choices);
-  for(const name of ['SOTRacs','ARGO','DMC','REDMET']){
-   const toggle=document.createElement('button');button(toggle,name==='DMC'?'DMC/TSM':name,'Mostrar etiquetas de '+(name==='DMC'?'DMC/TSM':name),stationLabels.has(name));fields.append(toggle);
+  for(const name of ['SOTRacs','ARGO','DMC','REDMET','TSM','TEMP']){
+   const toggle=document.createElement('button');button(toggle,name,'Mostrar etiquetas de '+(name),stationLabels.has(name));fields.append(toggle);
    toggle.onclick=()=>{if(stationLabels.has(name))stationLabels.delete(name);else stationLabels.add(name);
     toggle.setAttribute('aria-pressed',String(stationLabels.has(name)));
+    if(!stationLabels.has(name)&&stationKey.startsWith(name+':')){stationKey='';refreshStation=null;q('[data-estacion]')?.replaceChildren()}
     const stamp=timeline()[index]?.stamps.at(-1);if(stamp){if(name==='ARGO')showFloats(stamp);else drawMet(stamp)}};
   }
   const note=document.createElement('small');note.style.gridColumn='1/-1';note.hidden=!riverOn;
@@ -955,12 +973,12 @@ THE SOFTWARE.
   await update(true,row);
  }};
  slot.parentElement.addEventListener('click',e=>{const other=e.target.closest('button.workspace-icon-v39');if(other&&other!==tool&&!pane.hidden)toggle(false)},true);
- tool.onclick=()=>{if(pane.hidden)toggle(true);else if(d.hidden||d.classList.contains('context-peek-v39'))reveal();else toggle(false)};
+ tool.onclick=()=>{if(pane.hidden)bundle.checkPublished?.();if(pane.hidden)toggle(true);else if(d.hidden||d.classList.contains('context-peek-v39'))reveal();else toggle(false)};
  q('[data-min]').onclick=()=>context.minimize('clima');
  q('[data-close]').onclick=()=>{stop();closeEditor();context.close('clima');tool.setAttribute('aria-expanded','false')};
  q('[data-clear]').onclick=()=>{
   riverOn=false;drawRivers();metOn=false;drawMet();argoOn=false;showFloats();floats.remove();stop();closeEditor();checked.clear();Object.keys(settings).forEach(k=>delete settings[k]);
-  argoOn=metOn=true;id='wind';period=(bundle.publicView||bundle.actualSets)?'6 h':'Día';mode=(bundle.publicView||bundle.actualSets)?'Actual':'Histórico';moving=true;motionLabel();showPressure=true;pressureToggle.setAttribute('aria-pressed','true');menu()
+  argoOn=metOn=true;id='wind';period=(bundle.publicView||bundle.actualSets||layers.wind.views.Actual)?'6 h':'Día';mode=(bundle.publicView||bundle.actualSets||layers.wind.views.Actual)?'Actual':'Histórico';moving=true;motionLabel();showPressure=true;pressureToggle.setAttribute('aria-pressed','true');menu()
  };
  d.addEventListener('pointerenter',()=>d.classList.remove('context-concealed-v39'));
  d.addEventListener('pointerleave',()=>{if(d.classList.contains('context-peek-v39'))d.classList.add('context-concealed-v39')});
