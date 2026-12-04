@@ -1,0 +1,1 @@
+{"schema":"ais-mag-vessel-v2","mmsi":"725008400","nombre":"SEIKO","puntos":[[1796396007,-72.993058,-45.421623,7.1,127.1]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-04T15:00:46Z","fecha_minima_utc":"2026-11-04T15:00:46Z"}

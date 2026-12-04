@@ -1,1 +1,1 @@
-{"schema":"ais-mag-area-tile-v2","dia_utc":"2026-12-04","celda_1_grado":"-46_-73","puntos":[["725003098",1796342567,-72.828638,-45.46514,7.4,134.0]],"campos":["mmsi","timestamp_unix","lon","lat","sog","cog"],"muestra_min":15}
+{"schema":"ais-mag-area-tile-v2","dia_utc":"2026-12-04","celda_1_grado":"-46_-73","puntos":[["725003098",1796342567,-72.828638,-45.46514,7.4,134.0],["725008400",1796396007,-72.993058,-45.421623,7.1,127.1]],"campos":["mmsi","timestamp_unix","lon","lat","sog","cog"],"muestra_min":15}
