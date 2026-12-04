@@ -1,0 +1,1 @@
+{"schema":"ais-mag-vessel-v2","mmsi":"311743000","nombre":"ISLAND SKY","puntos":[[1796421004,-68.396465,-54.894917,11.3,89.3]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-04T22:00:53Z","fecha_minima_utc":"2026-11-04T22:00:53Z"}
