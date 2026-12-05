@@ -1,1 +1,1 @@
-{"schema":"ais-mag-vessel-v2","mmsi":"578000500","nombre":"LE BOREAL","puntos":[[1795987957,-68.267685,-54.814112,10.7,288.0]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-05T19:01:06Z","fecha_minima_utc":"2026-11-05T19:01:06Z"}
+{"schema":"ais-mag-vessel-v2","mmsi":"578000500","nombre":"LE BOREAL","puntos":[[1795987957,-68.267685,-54.814112,10.7,288.0]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-05T20:01:02Z","fecha_minima_utc":"2026-11-05T20:01:02Z"}
