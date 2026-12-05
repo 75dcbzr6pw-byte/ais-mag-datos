@@ -1,0 +1,1 @@
+{"schema":"ais-mag-vessel-v2","mmsi":"725006192","nombre":"SEA ENTERPRISE","puntos":[[1796504030,-72.995992,-45.420613,14.0,121.8]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-05T21:00:50Z","fecha_minima_utc":"2026-11-05T21:00:50Z"}
