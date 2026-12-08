@@ -1,1 +1,1 @@
-{"schema":"ais-mag-vessel-v2","mmsi":"366955406","nombre":null,"puntos":[[1796523934,-75.497597,-89.580415,0.8,10.0]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-08T09:01:37Z","fecha_minima_utc":"2026-11-08T09:01:37Z"}
+{"schema":"ais-mag-vessel-v2","mmsi":"366955406","nombre":null,"puntos":[[1796523934,-75.497597,-89.580415,0.8,10.0]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-08T10:01:08Z","fecha_minima_utc":"2026-11-08T10:01:08Z"}
