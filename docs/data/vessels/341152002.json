@@ -1,1 +1,1 @@
-{"schema":"ais-mag-vessel-v2","mmsi":"341152002","nombre":"EXPEDITION X","puntos":[[1796304586,-68.347663,-54.891217,7.5,83.6]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-08T03:01:17Z","fecha_minima_utc":"2026-11-08T03:01:17Z"}
+{"schema":"ais-mag-vessel-v2","mmsi":"341152002","nombre":"EXPEDITION X","puntos":[[1796304586,-68.347663,-54.891217,7.5,83.6]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-08T05:01:28Z","fecha_minima_utc":"2026-11-08T05:01:28Z"}

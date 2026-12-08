@@ -8,7 +8,119 @@
   ],
   "poligono_sha256": "b311855aa7580226f86d3a3205bf3ba3ab2b4493f24cd57f96087c857150c3e4",
   "capas": {
+    "multi-4km/2026-12-06": {
+      "crs": "EPSG:4326",
+      "rejilla_imagen": "latitud/longitud regular; reproyectar para Web Mercator",
+      "estado": "completo",
+      "fecha_muestreo": "2026-12-06",
+      "resolucion": "multi-4km",
+      "dataset": "cmems_obs-oc_glo_bgc-plankton_nrt_l3-multi-4km_P1D",
+      "bounds": [
+        -56.0000057220459,
+        -75.79166030883789,
+        -39.541669845581055,
+        -66.12499618530273
+      ],
+      "unidades": "milligram m-3",
+      "celdas_validas": 6119,
+      "celdas_totales": 91640,
+      "netcdf": "multi-4km/2026/2026-12-06.nc",
+      "imagen": "multi-4km/2026/2026-12-06.png",
+      "sha256_png": "d5cf577550470697d2674337d637f9d1c53ff1838edb304d2019b8c93e38bca3",
+      "descargado_utc": "2026-12-08T03:40:24.229647+00:00",
+      "leyenda": {
+        "escala": "log10",
+        "minimo": 0.03,
+        "maximo": 30,
+        "colores_rgb": [
+          [
+            30,
+            55,
+            140
+          ],
+          [
+            20,
+            150,
+            170
+          ],
+          [
+            50,
+            190,
+            90
+          ],
+          [
+            250,
+            220,
+            45
+          ],
+          [
+            210,
+            50,
+            40
+          ]
+        ]
+      },
+      "atribucion": "Generated using E.U. Copernicus Marine Service Information",
+      "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies."
+    },
+    "olci-300m/2026-12-06": {
+      "crs": "EPSG:4326",
+      "rejilla_imagen": "latitud/longitud regular; reproyectar para Web Mercator",
+      "estado": "completo",
+      "fecha_muestreo": "2026-12-06",
+      "resolucion": "olci-300m",
+      "dataset": "cmems_obs-oc_glo_bgc-plankton_nrt_l3-olci-300m_P1D",
+      "bounds": [
+        -55.994441986083984,
+        -75.81111526489258,
+        -39.54999923706055,
+        -66.11110305786133
+      ],
+      "unidades": "milligram m-3",
+      "celdas_validas": 88425,
+      "celdas_totales": 5168160,
+      "netcdf": "olci-300m/2026/2026-12-06.nc",
+      "imagen": "olci-300m/2026/2026-12-06.png",
+      "sha256_png": "635c5b9a677eeb13b612e9a98ef01c127660d18eca17008b18eee9228ebdd8d6",
+      "descargado_utc": "2026-12-08T03:41:01.773327+00:00",
+      "leyenda": {
+        "escala": "log10",
+        "minimo": 0.03,
+        "maximo": 30,
+        "colores_rgb": [
+          [
+            30,
+            55,
+            140
+          ],
+          [
+            20,
+            150,
+            170
+          ],
+          [
+            50,
+            190,
+            90
+          ],
+          [
+            250,
+            220,
+            45
+          ],
+          [
+            210,
+            50,
+            40
+          ]
+        ]
+      },
+      "atribucion": "Generated using E.U. Copernicus Marine Service Information",
+      "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies."
+    },
     "multi-4km/2026-12-05": {
+      "crs": "EPSG:4326",
+      "rejilla_imagen": "latitud/longitud regular; reproyectar para Web Mercator",
       "estado": "completo",
       "fecha_muestreo": "2026-12-05",
       "resolucion": "multi-4km",
@@ -25,7 +137,7 @@
       "netcdf": "multi-4km/2026/2026-12-05.nc",
       "imagen": "multi-4km/2026/2026-12-05.png",
       "sha256_png": "c4c1375b8dc074e348a1a3553321d9994bbd87b453ecf1476fd7f55650ed615d",
-      "descargado_utc": "2026-12-07T03:12:02.208771+00:00",
+      "descargado_utc": "2026-12-08T03:41:16.157220+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -59,11 +171,11 @@
         ]
       },
       "atribucion": "Generated using E.U. Copernicus Marine Service Information",
-      "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies.",
-      "crs": "EPSG:4326",
-      "rejilla_imagen": "latitud/longitud regular; reproyectar al usar un mapa Web Mercator"
+      "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies."
     },
     "olci-300m/2026-12-05": {
+      "crs": "EPSG:4326",
+      "rejilla_imagen": "latitud/longitud regular; reproyectar para Web Mercator",
       "estado": "completo",
       "fecha_muestreo": "2026-12-05",
       "resolucion": "olci-300m",
@@ -80,7 +192,7 @@
       "netcdf": "olci-300m/2026/2026-12-05.nc",
       "imagen": "olci-300m/2026/2026-12-05.png",
       "sha256_png": "d537402aa49195b2b8f95c5b842fb4a4819d3d06228d5a4152099f346c050c1b",
-      "descargado_utc": "2026-12-07T03:12:36.786510+00:00",
+      "descargado_utc": "2026-12-08T03:41:50.577789+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -114,11 +226,11 @@
         ]
       },
       "atribucion": "Generated using E.U. Copernicus Marine Service Information",
-      "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies.",
-      "crs": "EPSG:4326",
-      "rejilla_imagen": "latitud/longitud regular; reproyectar al usar un mapa Web Mercator"
+      "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies."
     },
     "multi-4km/2026-12-04": {
+      "crs": "EPSG:4326",
+      "rejilla_imagen": "latitud/longitud regular; reproyectar para Web Mercator",
       "estado": "completo",
       "fecha_muestreo": "2026-12-04",
       "resolucion": "multi-4km",
@@ -135,7 +247,7 @@
       "netcdf": "multi-4km/2026/2026-12-04.nc",
       "imagen": "multi-4km/2026/2026-12-04.png",
       "sha256_png": "a5932fdfd4973fcbed63f80a9adc1ccdb7dbeb62a01a2aace14566e9a4c10f42",
-      "descargado_utc": "2026-12-07T03:12:50.093591+00:00",
+      "descargado_utc": "2026-12-08T03:42:04.807380+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -169,11 +281,11 @@
         ]
       },
       "atribucion": "Generated using E.U. Copernicus Marine Service Information",
-      "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies.",
-      "crs": "EPSG:4326",
-      "rejilla_imagen": "latitud/longitud regular; reproyectar al usar un mapa Web Mercator"
+      "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies."
     },
     "olci-300m/2026-12-04": {
+      "crs": "EPSG:4326",
+      "rejilla_imagen": "latitud/longitud regular; reproyectar para Web Mercator",
       "estado": "completo",
       "fecha_muestreo": "2026-12-04",
       "resolucion": "olci-300m",
@@ -190,7 +302,7 @@
       "netcdf": "olci-300m/2026/2026-12-04.nc",
       "imagen": "olci-300m/2026/2026-12-04.png",
       "sha256_png": "13c9fd3989dbe67238001f593ad584909bea7b6116e56daad82479848858fd0f",
-      "descargado_utc": "2026-12-07T03:13:33.522525+00:00",
+      "descargado_utc": "2026-12-08T03:42:43.062939+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -224,9 +336,7 @@
         ]
       },
       "atribucion": "Generated using E.U. Copernicus Marine Service Information",
-      "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies.",
-      "crs": "EPSG:4326",
-      "rejilla_imagen": "latitud/longitud regular; reproyectar al usar un mapa Web Mercator"
+      "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies."
     },
     "multi-4km/2026-12-03": {
       "crs": "EPSG:4326",
@@ -247,7 +357,7 @@
       "netcdf": "multi-4km/2026/2026-12-03.nc",
       "imagen": "multi-4km/2026/2026-12-03.png",
       "sha256_png": "089875921ecaf807239a610474f5a16007e760f0c6a5db572244da9762d3a9ec",
-      "descargado_utc": "2026-12-07T03:40:31.178203+00:00",
+      "descargado_utc": "2026-12-08T04:40:27.687730+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -302,7 +412,7 @@
       "netcdf": "olci-300m/2026/2026-12-03.nc",
       "imagen": "olci-300m/2026/2026-12-03.png",
       "sha256_png": "2c28a9d17fc0e198a649d7fc23feff323fa93b4ed89d83811bbbe59f71382f2d",
-      "descargado_utc": "2026-12-07T03:41:09.307132+00:00",
+      "descargado_utc": "2026-12-08T04:41:00.503644+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -357,7 +467,7 @@
       "netcdf": "multi-4km/2026/2026-12-02.nc",
       "imagen": "multi-4km/2026/2026-12-02.png",
       "sha256_png": "68cd60e4f7015b91c9dbe39564ad3a0ef96ddc7ef9f9e7b1035bea7658c47513",
-      "descargado_utc": "2026-12-07T03:41:23.235282+00:00",
+      "descargado_utc": "2026-12-08T04:41:13.744620+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -412,7 +522,7 @@
       "netcdf": "olci-300m/2026/2026-12-02.nc",
       "imagen": "olci-300m/2026/2026-12-02.png",
       "sha256_png": "172a27f3c147fd8953246b6e43feae726bc281cca01e798feb7f203ad57f47a5",
-      "descargado_utc": "2026-12-07T03:41:56.398578+00:00",
+      "descargado_utc": "2026-12-08T04:41:48.217189+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -467,7 +577,7 @@
       "netcdf": "multi-4km/2026/2026-12-01.nc",
       "imagen": "multi-4km/2026/2026-12-01.png",
       "sha256_png": "7818b1d1c9e55b7b1464886fe6436d19065fdb3ef1040ddffa107dd518d239cf",
-      "descargado_utc": "2026-12-07T03:42:10.633553+00:00",
+      "descargado_utc": "2026-12-08T04:42:01.576539+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -522,7 +632,7 @@
       "netcdf": "olci-300m/2026/2026-12-01.nc",
       "imagen": "olci-300m/2026/2026-12-01.png",
       "sha256_png": "a2ca934c5ac9658391823bc8b74e2f140524e53bb63ea2108a0b37449bb75d62",
-      "descargado_utc": "2026-12-07T03:42:46.889972+00:00",
+      "descargado_utc": "2026-12-08T04:42:37.556343+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -999,20 +1109,22 @@
       "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies."
     }
   },
-  "actualizado_utc": "2026-12-08T02:42:17.897857+00:00",
+  "actualizado_utc": "2026-12-08T04:42:37.584229+00:00",
   "archivo_completo": "VM",
   "producto": "OCEANCOLOUR_GLO_BGC_L3_NRT_009_101",
   "files": {
-    "clorofila-multi-4km-2026-12-05.json": "41120a699cef7122f5c8caea254c339002b5a08568b62161e0ce847be8b17e98",
-    "clorofila-olci-300m-2026-12-05.json": "0f42eef033a4c85e0ed85a9c005fd91a38b056248a61dac4b777d69d98b9a2e5",
-    "clorofila-multi-4km-2026-12-04.json": "5dda8638b131f71121490fe6f2599d130a1436d860e827e81987346bb10dc9f3",
-    "clorofila-olci-300m-2026-12-04.json": "0f11a463ef864467906e817187188c16a7525b256c10e54cdb10fd71d1231b6b",
-    "clorofila-multi-4km-2026-12-03.json": "0653b4c407fa945ca886218cf9cb2275efdaf7ba92b952beb2a4055c782fc13a",
-    "clorofila-olci-300m-2026-12-03.json": "954a3bded986770378cef9fa09e611b4b83827cab9d154e7b8c63c6c5713cceb",
-    "clorofila-multi-4km-2026-12-02.json": "7a82430c80da9a0658933b7f11465eb0020e2e5d539b1fee47ef34bc79baac2a",
-    "clorofila-olci-300m-2026-12-02.json": "bc3f702d0d4b787de75ad9c2ca638aa83c72e3d8454cba9a49049d0dba3149fb",
-    "clorofila-multi-4km-2026-12-01.json": "e49e61cd6b577742855d53fd48c20fca46c55bc0d114616704b03cae666187ce",
-    "clorofila-olci-300m-2026-12-01.json": "e1eb18f950c394bb26de58e46aec268ac6b767a6d2611d577747bff3e9b0eb59",
+    "clorofila-multi-4km-2026-12-06.json": "229d133e7d483ade9737f58840deb937a22aa2d2d799a2d0717a50cd75afe2a9",
+    "clorofila-olci-300m-2026-12-06.json": "8d1d5847b486269df383828dbd3e0fee68932f020a3d15c952e41b10e7b6ee75",
+    "clorofila-multi-4km-2026-12-05.json": "ec9f85a10378c0dd0e55df5906379f387ed353968761dcbede52211a7c3af8c8",
+    "clorofila-olci-300m-2026-12-05.json": "4ffe1e58aed72b56a0a2e255f34fde80f572fe3cf4639e8b548eae7f5091e966",
+    "clorofila-multi-4km-2026-12-04.json": "ece87142cade7e6d5f2f94f73e9b1b1d4c5139ace2c10995e4f2c528122b4237",
+    "clorofila-olci-300m-2026-12-04.json": "dc6dc1e654258db04886511db88656616053e07db9eb301477a1e75c3de42e7f",
+    "clorofila-multi-4km-2026-12-03.json": "268e7a7cd9ccc764ee12170564b9c17fffe665eecec873886452cd1b26b62746",
+    "clorofila-olci-300m-2026-12-03.json": "b8c87c746376b772976d4bb6f023e293aef13c6ad552acc7b4e6b5606ebc3049",
+    "clorofila-multi-4km-2026-12-02.json": "33c266e79e5959211223f3287f1355330b9eb0ade244030c32314e9b0293f492",
+    "clorofila-olci-300m-2026-12-02.json": "f1bdf5d532ac0e92eb0ef3b8d62c765e2483fad9692ebfe3b7eb17ff230002b3",
+    "clorofila-multi-4km-2026-12-01.json": "0ec65be0e9e20475aca6537363deaa3871f23dd65b92b6b3e62a766df168f9e2",
+    "clorofila-olci-300m-2026-12-01.json": "75a65100023b7e7721495681895a4878b35d5a65a7d4e466d846e24d60fd3a81",
     "clorofila-multi-4km-2026-11-30.json": "8e525358f6152ab475dd25c8637889f939dfc4bd63dd28a597a28e28aa62903e",
     "clorofila-olci-300m-2026-11-30.json": "f599f2d7e33cbc7b8249948e15908f784ceb7aa1bb5e8a5856be836ff342fbe1",
     "clorofila-multi-4km-2026-11-29.json": "4b680945a85027eacadd125a4c2181825faeba1ecf4b3a5015ad6a829c2a0b53",
