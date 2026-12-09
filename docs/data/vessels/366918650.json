@@ -1,1 +1,1 @@
-{"schema":"ais-mag-vessel-v2","mmsi":"366918650","nombre":"POINT CLEAR","puntos":[[1796126684,-73.793155,-79.766228,0.0,49.4]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-09T17:03:34Z","fecha_minima_utc":"2026-10-10T17:03:34Z"}
+{"schema":"ais-mag-vessel-v2","mmsi":"366918650","nombre":"POINT CLEAR","puntos":[[1796126684,-73.793155,-79.766228,0.0,49.4]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-09T18:03:24Z","fecha_minima_utc":"2026-10-10T18:03:24Z"}
