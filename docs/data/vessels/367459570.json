@@ -1,1 +1,1 @@
-{"schema":"ais-mag-vessel-v2","mmsi":"367459570","nombre":"CORAL COAST","puntos":[[1795689900,-75.588595,-71.089252,16.0,294.7]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-10T22:04:45Z","fecha_minima_utc":"2026-10-11T22:04:45Z"}
+{"schema":"ais-mag-vessel-v2","mmsi":"367459570","nombre":"CORAL COAST","puntos":[[1795689900,-75.588595,-71.089252,16.0,294.7]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-10T23:04:09Z","fecha_minima_utc":"2026-10-11T23:04:09Z"}
