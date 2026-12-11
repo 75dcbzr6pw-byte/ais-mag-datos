@@ -1,1 +1,1 @@
-{"schema":"ais-mag-vessel-v2","mmsi":"725003969","nombre":"HAARLEM","puntos":[[1796873220,-72.879825,-45.465547,8.5,121.3]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-11T21:02:17Z","fecha_minima_utc":"2026-10-12T21:02:17Z"}
+{"schema":"ais-mag-vessel-v2","mmsi":"725003969","nombre":"HAARLEM","puntos":[[1796873220,-72.879825,-45.465547,8.5,121.3]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-11T22:03:14Z","fecha_minima_utc":"2026-10-12T22:03:14Z"}
