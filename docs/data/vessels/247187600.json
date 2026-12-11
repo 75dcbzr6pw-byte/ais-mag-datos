@@ -1,0 +1,1 @@
+{"schema":"ais-mag-vessel-v2","mmsi":"247187600","nombre":"COSTA SERENA","puntos":[[1796991315,-72.88312,-45.463838,12.9,116.7],[1796992278,-72.829853,-45.466293,6.3,151.0]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":2,"muestra_min":15,"corte_utc":"2026-12-11T13:01:58Z","fecha_minima_utc":"2026-10-12T13:01:58Z"}
