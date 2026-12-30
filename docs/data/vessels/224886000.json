@@ -1,0 +1,1 @@
+{"schema":"ais-mag-vessel-v2","mmsi":"224886000","nombre":"ESPNAVY A33","puntos":[[1797689510,-68.405333,-54.886667,12.4,88.0]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2026-12-30T16:52:49Z","fecha_minima_utc":"2026-10-31T16:52:49Z"}
