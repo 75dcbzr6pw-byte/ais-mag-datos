@@ -19,7 +19,7 @@
     "netcdf": "multi-4km/2026/2026-12-26.nc",
     "imagen": "multi-4km/2026/2026-12-26.png",
     "sha256_png": "3602783f0ab17684fe5e079cffee2d09b60583b8a06c738975ab4888f207f664",
-    "descargado_utc": "2026-12-31T16:43:46.959515+00:00",
+    "descargado_utc": "2027-01-01T17:40:55.716999+00:00",
     "leyenda": {
       "escala": "log10",
       "minimo": 0.03,
