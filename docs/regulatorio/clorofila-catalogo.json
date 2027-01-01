@@ -1787,7 +1787,7 @@
       "netcdf": "multi-4km/2026/2026-12-23.nc",
       "imagen": "multi-4km/2026/2026-12-23.png",
       "sha256_png": "6af58d92cf482394d6c850976119b6d0c0e5b5dd01ab17d4c0bcfb890d9f1b90",
-      "descargado_utc": "2026-12-31T17:40:24.868171+00:00",
+      "descargado_utc": "2027-01-01T18:40:25.756614+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -1842,7 +1842,7 @@
       "netcdf": "olci-300m/2026/2026-12-23.nc",
       "imagen": "olci-300m/2026/2026-12-23.png",
       "sha256_png": "3926b7690fb56206534a9e4cdf2a682f2799ba0eb0c3a2fb16e13e6664d47b6c",
-      "descargado_utc": "2026-12-31T17:40:56.731651+00:00",
+      "descargado_utc": "2027-01-01T18:40:54.029224+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -1897,7 +1897,7 @@
       "netcdf": "multi-4km/2026/2026-12-22.nc",
       "imagen": "multi-4km/2026/2026-12-22.png",
       "sha256_png": "cf6d099b169cc814f0d16674fe26be13f91b407e488024a8b34fbab024119ce9",
-      "descargado_utc": "2026-12-31T17:41:11.004961+00:00",
+      "descargado_utc": "2027-01-01T18:41:08.009765+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -1952,7 +1952,7 @@
       "netcdf": "olci-300m/2026/2026-12-22.nc",
       "imagen": "olci-300m/2026/2026-12-22.png",
       "sha256_png": "99b31d35c0667e77106cfe68e3648405c9ffff22b3390aab6f4e6f8690cdcbcf",
-      "descargado_utc": "2026-12-31T17:41:45.425016+00:00",
+      "descargado_utc": "2027-01-01T18:41:40.552079+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -2319,7 +2319,7 @@
       "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies."
     }
   },
-  "actualizado_utc": "2027-01-01T17:42:57.589537+00:00",
+  "actualizado_utc": "2027-01-01T18:42:22.983763+00:00",
   "archivo_completo": "VM",
   "producto": "OCEANCOLOUR_GLO_BGC_L3_NRT_009_101",
   "files": {
@@ -2355,10 +2355,10 @@
     "clorofila-olci-300m-2026-12-25.json": "50ccb2bb72a4b56c7c2af3e1757dedd0e99905e4005fe563a8f587733fba650a",
     "clorofila-multi-4km-2026-12-24.json": "3468d0757b54777f59735e4a0013c830361941335b692bafc8e65364fd3c2cbd",
     "clorofila-olci-300m-2026-12-24.json": "30cc20bbfa5a832c608f00afbee3fa33db3bfd20829b84fe776afbd0cff6b82c",
-    "clorofila-multi-4km-2026-12-23.json": "ba798b61098f29d1b11f19be8f777a146cf0b2eb7211456c2ae0fe800e1e5018",
-    "clorofila-olci-300m-2026-12-23.json": "7ad2a25b72026b95bf752dff77ae869fd0fb041d85dd94ba7ae56ba27a6aefef",
-    "clorofila-multi-4km-2026-12-22.json": "646368f22b20decddd2f74306c41babbd48289b170cc5f908ea85d159a53c6cf",
-    "clorofila-olci-300m-2026-12-22.json": "624d9964f41384027b65f516ecfb98836528fb75f401427c2b00529a523dfd45",
+    "clorofila-multi-4km-2026-12-23.json": "2a69304dbb6cd6a37647706cfd57981f34af2eac188c06d7d0da6f8a2610a706",
+    "clorofila-olci-300m-2026-12-23.json": "d1d64ec3f0911d7d5d65340601b8b16f1f193129aa65f4130b4e3c22e694bb7d",
+    "clorofila-multi-4km-2026-12-22.json": "66ee9150b708d4f2a750b47190593c35f734c06b68764d84f46e1350ba82f6d1",
+    "clorofila-olci-300m-2026-12-22.json": "4da9326e7b88c6da02303c2af6b91c144304c00558806552c60f205dc366a781",
     "clorofila-multi-4km-2026-12-21.json": "67d252c3f5c38c85e060039b750ddbbb0b002040656f75ee1326bae365d74884",
     "clorofila-olci-300m-2026-12-21.json": "8221e8cdd876d93305737dbc00cb3f872819bcb77faca5c0d55e4f42af6b00f0",
     "clorofila-multi-4km-2026-12-20.json": "434f5f162cfe0819000e669f5cb1f6b6318b592484737f3e5f65a8072acd463f",

@@ -19,7 +19,7 @@
     "netcdf": "olci-300m/2026/2026-12-23.nc",
     "imagen": "olci-300m/2026/2026-12-23.png",
     "sha256_png": "3926b7690fb56206534a9e4cdf2a682f2799ba0eb0c3a2fb16e13e6664d47b6c",
-    "descargado_utc": "2026-12-31T17:40:56.731651+00:00",
+    "descargado_utc": "2027-01-01T18:40:54.029224+00:00",
     "leyenda": {
       "escala": "log10",
       "minimo": 0.03,
