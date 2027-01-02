@@ -1,1 +1,1 @@
-{"schema":"ais-mag-vessel-v2","mmsi":"725002350","nombre":"GLOBALPESCA I","puntos":[[1797316752,-68.349795,-54.886107,10.0,269.3]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2027-01-02T06:02:53Z","fecha_minima_utc":"2026-11-03T06:02:53Z"}
+{"schema":"ais-mag-vessel-v2","mmsi":"725002350","nombre":"GLOBALPESCA I","puntos":[[1797316752,-68.349795,-54.886107,10.0,269.3]],"campos":["timestamp_unix","lon","lat","sog","cog"],"cantidad":1,"muestra_min":15,"corte_utc":"2027-01-02T07:02:59Z","fecha_minima_utc":"2026-11-03T07:02:59Z"}
