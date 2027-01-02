@@ -2227,7 +2227,7 @@
       "netcdf": "multi-4km/2026/2026-12-30.nc",
       "imagen": "multi-4km/2026/2026-12-30.png",
       "sha256_png": "0f0bc8f7b1bea1f4b1f8750c80fc6dfeeb345086042442263279f77f14873760",
-      "descargado_utc": "2027-01-01T00:40:36.529064+00:00",
+      "descargado_utc": "2027-01-02T00:41:23.618362+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -2282,7 +2282,117 @@
       "netcdf": "olci-300m/2026/2026-12-30.nc",
       "imagen": "olci-300m/2026/2026-12-30.png",
       "sha256_png": "2095b18de642633e997528d7cd70de64d05306796ea8f16529a2441d8f0903b5",
-      "descargado_utc": "2027-01-01T00:41:04.669961+00:00",
+      "descargado_utc": "2027-01-02T00:44:44.936050+00:00",
+      "leyenda": {
+        "escala": "log10",
+        "minimo": 0.03,
+        "maximo": 30,
+        "colores_rgb": [
+          [
+            30,
+            55,
+            140
+          ],
+          [
+            20,
+            150,
+            170
+          ],
+          [
+            50,
+            190,
+            90
+          ],
+          [
+            250,
+            220,
+            45
+          ],
+          [
+            210,
+            50,
+            40
+          ]
+        ]
+      },
+      "atribucion": "Generated using E.U. Copernicus Marine Service Information",
+      "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies."
+    },
+    "multi-4km/2026-12-31": {
+      "crs": "EPSG:4326",
+      "rejilla_imagen": "latitud/longitud regular; reproyectar para Web Mercator",
+      "estado": "completo",
+      "fecha_muestreo": "2026-12-31",
+      "resolucion": "multi-4km",
+      "dataset": "cmems_obs-oc_glo_bgc-plankton_nrt_l3-multi-4km_P1D",
+      "bounds": [
+        -56.0000057220459,
+        -75.79166030883789,
+        -39.541669845581055,
+        -66.12499618530273
+      ],
+      "unidades": "milligram m-3",
+      "celdas_validas": 4513,
+      "celdas_totales": 91640,
+      "netcdf": "multi-4km/2026/2026-12-31.nc",
+      "imagen": "multi-4km/2026/2026-12-31.png",
+      "sha256_png": "54fcad542a31fdeed74c9b2caf58e8570c72d8ef9a98032554ecb07869526905",
+      "descargado_utc": "2027-01-02T00:40:38.916507+00:00",
+      "leyenda": {
+        "escala": "log10",
+        "minimo": 0.03,
+        "maximo": 30,
+        "colores_rgb": [
+          [
+            30,
+            55,
+            140
+          ],
+          [
+            20,
+            150,
+            170
+          ],
+          [
+            50,
+            190,
+            90
+          ],
+          [
+            250,
+            220,
+            45
+          ],
+          [
+            210,
+            50,
+            40
+          ]
+        ]
+      },
+      "atribucion": "Generated using E.U. Copernicus Marine Service Information",
+      "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies."
+    },
+    "olci-300m/2026-12-31": {
+      "crs": "EPSG:4326",
+      "rejilla_imagen": "latitud/longitud regular; reproyectar para Web Mercator",
+      "estado": "completo",
+      "fecha_muestreo": "2026-12-31",
+      "resolucion": "olci-300m",
+      "dataset": "cmems_obs-oc_glo_bgc-plankton_nrt_l3-olci-300m_P1D",
+      "bounds": [
+        -55.994441986083984,
+        -75.81111526489258,
+        -39.54999923706055,
+        -66.11110305786133
+      ],
+      "unidades": "milligram m-3",
+      "celdas_validas": 166219,
+      "celdas_totales": 5168160,
+      "netcdf": "olci-300m/2026/2026-12-31.nc",
+      "imagen": "olci-300m/2026/2026-12-31.png",
+      "sha256_png": "735c08dc475493c101d83378f8176707d0840928ca635a309982c03e8e66f7be",
+      "descargado_utc": "2027-01-02T00:41:09.852959+00:00",
       "leyenda": {
         "escala": "log10",
         "minimo": 0.03,
@@ -2319,7 +2429,7 @@
       "nota": "Sin datos transparentes; clorofila no equivale a FAN ni identifica especies."
     }
   },
-  "actualizado_utc": "2027-01-01T23:42:03.877114+00:00",
+  "actualizado_utc": "2027-01-02T00:44:45.876120+00:00",
   "archivo_completo": "VM",
   "producto": "OCEANCOLOUR_GLO_BGC_L3_NRT_009_101",
   "files": {
@@ -2363,7 +2473,9 @@
     "clorofila-olci-300m-2026-12-21.json": "8221e8cdd876d93305737dbc00cb3f872819bcb77faca5c0d55e4f42af6b00f0",
     "clorofila-multi-4km-2026-12-20.json": "434f5f162cfe0819000e669f5cb1f6b6318b592484737f3e5f65a8072acd463f",
     "clorofila-olci-300m-2026-12-20.json": "926599bc72d3ce8049c2936b2aac95e24179b33b8d1a8ba4bdddfdf4f2a0569c",
-    "clorofila-multi-4km-2026-12-30.json": "d3b92d225c46b7f80282c04d5ecef9cfa20b043738bb4074dfbfbbb57f440030",
-    "clorofila-olci-300m-2026-12-30.json": "a1338546aba4d773fd45babda1ab459b18afe978b66f386beb5d010d30fb9d80"
+    "clorofila-multi-4km-2026-12-30.json": "1d9ee19d369ab4314c5918c7ba844b4d3dc8a2aa0b7a792bbfa111eabdb73a82",
+    "clorofila-olci-300m-2026-12-30.json": "e1335bc4905400493e12c51decf6cad53f9cccb91e7a49cdf4f2813d60f77403",
+    "clorofila-multi-4km-2026-12-31.json": "4482ae1f1f2fe57675a3f203bdf10756bd50b4a9ea08cee9193b8c545afdea46",
+    "clorofila-olci-300m-2026-12-31.json": "df8f11c1460fae9866c4d453b5f47863ed3cc90ffcbb97c48ee6c9099e75fd50"
   }
 }
